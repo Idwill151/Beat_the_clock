@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4noxiodf0ljh"
-path="res://.godot/imported/Floors_Tiles.png-bbe8487e2d01dfd097c6f77f5fc14c1a.ctex"
+uid="uid://c6sm3j2dnetg3"
+path="res://.godot/imported/Death-Sheet.png-035bcb543b82f36c3f9b9361b0e9dd51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Floors_Tiles.png"
-dest_files=["res://.godot/imported/Floors_Tiles.png-bbe8487e2d01dfd097c6f77f5fc14c1a.ctex"]
+source_file="res://player/Sprites/Death-Sheet.png"
+dest_files=["res://.godot/imported/Death-Sheet.png-035bcb543b82f36c3f9b9361b0e9dd51.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hqvucspa17q8"
-path="res://.godot/imported/sword_run.png-f9392b59e610914592421f2c7864cc7b.ctex"
+uid="uid://ohn7r1fuy676"
+path="res://.godot/imported/sword.png-cb8f564a158e8f17836287f584e421ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/sword_run.png"
-dest_files=["res://.godot/imported/sword_run.png-f9392b59e610914592421f2c7864cc7b.ctex"]
+source_file="res://player/Sprites/sword.png"
+dest_files=["res://.godot/imported/sword.png-cb8f564a158e8f17836287f584e421ed.ctex"]
 
 [params]
 

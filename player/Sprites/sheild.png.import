@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6sm3j2dnetg3"
-path="res://.godot/imported/Death-Sheet.png-3d6c05a96875363eb379a30a675a23a9.ctex"
+uid="uid://bkk34apfrk3by"
+path="res://.godot/imported/sheild.png-cace49783a258a501c69e125e97c57f3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Death-Sheet.png"
-dest_files=["res://.godot/imported/Death-Sheet.png-3d6c05a96875363eb379a30a675a23a9.ctex"]
+source_file="res://player/Sprites/sheild.png"
+dest_files=["res://.godot/imported/sheild.png-cace49783a258a501c69e125e97c57f3.ctex"]
 
 [params]
 

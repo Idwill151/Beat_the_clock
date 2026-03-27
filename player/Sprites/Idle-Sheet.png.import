@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2rfdl5s2ldoo"
-path="res://.godot/imported/left_hand.png-6d72b0a2175e273097cb5673651f90a0.ctex"
+uid="uid://dmoi2aqbehs88"
+path="res://.godot/imported/Idle-Sheet.png-85688c76c9085ee851c57d8d115994c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/left_hand.png"
-dest_files=["res://.godot/imported/left_hand.png-6d72b0a2175e273097cb5673651f90a0.ctex"]
+source_file="res://player/Sprites/Idle-Sheet.png"
+dest_files=["res://.godot/imported/Idle-Sheet.png-85688c76c9085ee851c57d8d115994c7.ctex"]
 
 [params]
 

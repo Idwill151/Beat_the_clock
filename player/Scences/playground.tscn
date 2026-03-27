@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=4 uid="uid://ddxu85f7hdqp"]
 
-[ext_resource type="Texture2D" uid="uid://4noxiodf0ljh" path="res://Sprites/Floors_Tiles.png" id="1_e0tuv"]
-[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://Scences/player.tscn" id="2_8jyxx"]
+[ext_resource type="Texture2D" uid="uid://4noxiodf0ljh" path="res://player/Sprites/Floors_Tiles.png" id="1_e0tuv"]
+[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="2_8jyxx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rlqhx"]
 texture = ExtResource("1_e0tuv")

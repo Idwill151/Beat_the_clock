@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkk34apfrk3by"
-path="res://.godot/imported/sheild.png-6b650baff41e8fd1b2f697c0b752a07c.ctex"
+uid="uid://2rfdl5s2ldoo"
+path="res://.godot/imported/left_hand.png-ae7970e4b5ea2979bcd850325c7cb589.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/sheild.png"
-dest_files=["res://.godot/imported/sheild.png-6b650baff41e8fd1b2f697c0b752a07c.ctex"]
+source_file="res://player/Sprites/left_hand.png"
+dest_files=["res://.godot/imported/left_hand.png-ae7970e4b5ea2979bcd850325c7cb589.ctex"]
 
 [params]
 
