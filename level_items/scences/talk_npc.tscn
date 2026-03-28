@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://vaeyt10m15bi"]
+
+[ext_resource type="Script" uid="uid://d1yb82qg84m18" path="res://level_items/scripts/talk_npc.gd" id="1_7yyo7"]
+[ext_resource type="Texture2D" uid="uid://l3vgrrfxvyl1" path="res://level_items/sprites/Idle_Down-Sheet.png" id="1_d1mix"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yyo7"]
+atlas = ExtResource("1_d1mix")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbo7i"]
+atlas = ExtResource("1_d1mix")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vtaf"]
+atlas = ExtResource("1_d1mix")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayrvf"]
+atlas = ExtResource("1_d1mix")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_38btu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yyo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbo7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vtaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayrvf")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vl3vs"]
+size = Vector2(34, 37)
+
+[node name="TalkNpc" type="Area2D"]
+script = ExtResource("1_7yyo7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_38btu")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vl3vs")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dca63lthwnf8c"
+path="res://.godot/imported/startMovingPlatform.dialogue-da237b4c2d82cd4ab1cbeb2c97d768d1.tres"
+
+[deps]
+
+source_file="res://level1/Dialouge/startMovingPlatform.dialogue"
+dest_files=["res://.godot/imported/startMovingPlatform.dialogue-da237b4c2d82cd4ab1cbeb2c97d768d1.tres"]
+
+[params]
+
+defaults=true

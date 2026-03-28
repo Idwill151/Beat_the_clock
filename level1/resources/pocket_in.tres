@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="doorResource" load_steps=3 format=3 uid="uid://cinx74p8duuka"]
+
+[ext_resource type="Script" uid="uid://coksg1b7350kv" path="res://level_items/scripts/door_resource_base.gd" id="1_wkgov"]
+[ext_resource type="Texture2D" uid="uid://dprdk2y0qpkaq" path="res://level_items/sprites/Door02.png" id="2_fgl0l"]
+
+[resource]
+script = ExtResource("1_wkgov")
+texture = ExtResource("2_fgl0l")

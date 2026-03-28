@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dfdkwlynd2l1p"
+path="res://.godot/imported/getASheild.dialogue-ec8dbd8b8d0cd762dacdcf58e191978f.tres"
+
+[deps]
+
+source_file="res://level1/Dialouge/getASheild.dialogue"
+dest_files=["res://.godot/imported/getASheild.dialogue-ec8dbd8b8d0cd762dacdcf58e191978f.tres"]
+
+[params]
+
+defaults=true
