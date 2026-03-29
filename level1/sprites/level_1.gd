@@ -16,6 +16,6 @@ func _setup_level():
 		for door in doors.get_children():
 			door.change_level.connect(_change_level)
 			
-func _change_level(dest:String):
-	emit_signal("level_change",dest)
+func _change_level(dest:String,old_pos: Vector2):
+	emit_signal("level_change",dest, old_pos)
 	

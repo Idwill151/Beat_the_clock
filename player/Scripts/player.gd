@@ -8,7 +8,10 @@ var can_move = true
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 var is_attacking = false
-var direction = 1
+var direction = 14
+var cur_right_animattion = "blank"
+var has_sheild = false
+
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
@@ -16,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.x > 1 or velocity.x < -1:
 		body_animation.animation = "run"
 		left_arm_animation.animation = "sword_run"
-		right_arm_animation.animation = "sheild"
+		right_arm_animation.animation = cur_right_animattion
 	else:
 		body_animation.animation = "idle"
 		left_arm_animation.animation = "sword_run" 
@@ -37,9 +40,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
-	if Input.is_key_pressed(KEY_X) and !is_attacking:
+	if Input.is_action_just_pressed("attack") and !is_attacking:
 		attack()
-	if Input.is_key_pressed(KEY_Z):
+	if Input.is_action_just_pressed("parry"):
 		parry()
 		
 	if direction == 1.0:
@@ -94,3 +97,8 @@ func parry():
 	right_arm_animation.play("parry")
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
+
+func obtain_sheild():
+	has_sheild = true
+	cur_right_animattion = "sheild"
+		

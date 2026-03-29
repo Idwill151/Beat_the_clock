@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://c0rocy0ejvi7g"]
+[gd_scene load_steps=24 format=4 uid="uid://c0rocy0ejvi7g"]
 
 [ext_resource type="Script" uid="uid://dq4xpl23jh2jb" path="res://level1/stoplight_Puzzel/scripts/pocket_demension.gd" id="1_cwfdh"]
 [ext_resource type="Texture2D" uid="uid://de8i3b2xb1beu" path="res://level1/stoplight_Puzzel/sprites/Tilesetv3.png" id="2_cwfdh"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://mxxhvmrcalgc" path="res://level1/stoplight_Puzzel/sprites/button/white_button_pressed.png" id="11_322t8"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="12_t4n16"]
 [ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="13_x0irv"]
+[ext_resource type="Texture2D" uid="uid://cv76sf4uxw8r0" path="res://level_items/sprites/Wood.png" id="14_x0irv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ao4j3"]
 texture = ExtResource("2_cwfdh")
@@ -1444,6 +1445,9 @@ sources/0 = SubResource("TileSetAtlasSource_t2fuu")
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_gdjy0"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sv78t"]
+size = Vector2(15, 16)
+
 [node name="PocketDimension" type="Node2D"]
 script = ExtResource("1_cwfdh")
 
@@ -1511,9 +1515,27 @@ offset_right = 448.0
 offset_bottom = 68.0
 texture = SubResource("CanvasTexture_gdjy0")
 
-[node name="Door" parent="." instance=ExtResource("12_t4n16")]
+[node name="door" parent="." instance=ExtResource("12_t4n16")]
 position = Vector2(46, 142)
 destination = "res://level1/scenes/level_1.tscn"
 
 [node name="Player" parent="." instance=ExtResource("13_x0irv")]
 position = Vector2(45, 143)
+
+[node name="sheild" type="Area2D" parent="."]
+visible = false
+position = Vector2(1019, 305)
+metadata/_edit_group_ = true
+
+[node name="sheild_sprite" type="Sprite2D" parent="sheild"]
+texture_filter = 1
+texture = ExtResource("14_x0irv")
+region_enabled = true
+region_rect = Rect2(128, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sheild"]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_sv78t")
+metadata/_edit_group_ = true
+
+[connection signal="body_entered" from="sheild" to="." method="_on_sheild_body_entered"]

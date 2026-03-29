@@ -1,11 +1,14 @@
 extends Node2D
 
 var cur_level_root: Node = null
-var level1_path = "res://level1/scenes/level_1.tscn"
+var cur_level_path = "res://level1/scenes/level_1.tscn"
+
+var position_dict = {}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	cur_level_root = get_node("level1")
-	await load_level(level1_path)
+	cur_level_root = get_node("level")
+	await load_level(cur_level_path)
 	$Timer.wait_time = 5
 	$Timer.one_shot = true
 	$Timer.start()
@@ -27,18 +30,19 @@ func load_level(level:String,_first_load = false):
 	
 	if cur_level_root:
 		cur_level_root.queue_free()
-	var level_path = level
-	
-	cur_level_root = load(level_path).instantiate()
+	cur_level_path = level
+	cur_level_root = load(level).instantiate()
 	add_child(cur_level_root)
-	cur_level_root.name = "level1"
+	cur_level_root.name = "level"
 	_setup_level(cur_level_root)
 		
 func _setup_level(level_root:Node):
 	if level_root.has_signal("level_change"):
 		level_root.level_change.connect(do_level_change)
-	else:
-		print("NHAA")
+	if position_dict.get(cur_level_path):
+		var cur_player = level_root.get_node("Player")
+		cur_player.position = position_dict[cur_level_path]
+	
 	#var player = level_root.get_node_or_null("Player")
 	#if player:
 		#player.next_level.connect(_next_level_move)
@@ -48,6 +52,6 @@ func _setup_level(level_root:Node):
 		#for enemy in enimies.get_children():
 			#enemy.player_hit.connect(_player_died)
 			
-func do_level_change(dest:String):
-	print("recied")
+func do_level_change(dest:String,old_pos: Vector2):
+	position_dict[cur_level_path] = old_pos
 	load_level(dest)
