@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de8i3b2xb1beu"
-path="res://.godot/imported/Tilesetv3.png-94a92c6eae6ab5980aa9506452052ee0.ctex"
+uid="uid://dbfjyb040lvr1"
+path="res://.godot/imported/green_button.png-d15f836004fc1750018e76ba95628118.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://stoplight_Puzzel/sprites/Tilesetv3.png"
-dest_files=["res://.godot/imported/Tilesetv3.png-94a92c6eae6ab5980aa9506452052ee0.ctex"]
+source_file="res://level1/stoplight_Puzzel/sprites/button/green_button.png"
+dest_files=["res://.godot/imported/green_button.png-d15f836004fc1750018e76ba95628118.ctex"]
 
 [params]
 

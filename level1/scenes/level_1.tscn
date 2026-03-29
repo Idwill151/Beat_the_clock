@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=4 uid="uid://4fjxph2h57rw"]
+[gd_scene load_steps=11 format=4 uid="uid://4fjxph2h57rw"]
 
 [ext_resource type="Texture2D" uid="uid://c3sxtdaihskxn" path="res://level1/sprites/Background_2.png" id="1_5xbjy"]
-[ext_resource type="Texture2D" uid="uid://d3c4k7oj45cs6" path="res://icon.svg" id="2_4nkto"]
+[ext_resource type="Script" uid="uid://bwjh2qc38mtl7" path="res://level1/sprites/level_1.gd" id="1_n30ak"]
+[ext_resource type="Texture2D" uid="uid://qvma75wm36uy" path="res://icon.svg" id="2_4nkto"]
 [ext_resource type="Texture2D" uid="uid://cs625dsa0yu6a" path="res://level1/sprites/Assets.png" id="3_fcfvj"]
 [ext_resource type="PackedScene" uid="uid://b25sg5vyawhn6" path="res://level_items/scences/moving_platform.tscn" id="5_gf014"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="5_naonr"]
@@ -366,6 +367,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_15mv3")
 
 [node name="level1" type="Node2D"]
+script = ExtResource("1_n30ak")
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
 
@@ -389,10 +391,6 @@ position = Vector2(181, 504)
 offset = Vector2(0, -400)
 duration = 2
 
-[node name="Door" parent="." node_paths=PackedStringArray("destination") instance=ExtResource("5_naonr")]
-position = Vector2(51, 34)
-destination = NodePath("..")
-
 [node name="TalkNpc" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(86, 496)
 dialogue = "C:/Users/peper/School_C/2025-2026/S26/GameDe/beat-the-clock/level1/Dialouge/startMovingPlatform.dialogue"
@@ -400,6 +398,12 @@ dialogue = "C:/Users/peper/School_C/2025-2026/S26/GameDe/beat-the-clock/level1/D
 [node name="TalkNpc2" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(1918, 496)
 dialogue = "C:/Users/peper/School_C/2025-2026/S26/GameDe/beat-the-clock/level1/Dialouge/getASheild.dialogue"
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="Door" parent="Doors" instance=ExtResource("5_naonr")]
+position = Vector2(51, 34)
+destination = "res://level1/stoplight_Puzzel/Scences/pocket_demension.tscn"
 
 [node name="Player" parent="." instance=ExtResource("7_mhha0")]
 position = Vector2(207, 410)

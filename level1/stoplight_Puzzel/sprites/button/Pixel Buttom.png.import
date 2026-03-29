@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbykdywtd41xm"
-path="res://.godot/imported/Pixel Buttom.png-405b882092a4bc3f2443bea2fb3c0613.ctex"
+path="res://.godot/imported/Pixel Buttom.png-b95745e30e82c21f393493caa22a00d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://stoplight_Puzzel/sprites/button/Pixel Buttom.png"
-dest_files=["res://.godot/imported/Pixel Buttom.png-405b882092a4bc3f2443bea2fb3c0613.ctex"]
+source_file="res://level1/stoplight_Puzzel/sprites/button/Pixel Buttom.png"
+dest_files=["res://.godot/imported/Pixel Buttom.png-b95745e30e82c21f393493caa22a00d5.ctex"]
 
 [params]
 

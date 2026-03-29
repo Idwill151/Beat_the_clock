@@ -18,7 +18,6 @@ func _process(_delta: float) -> void:
 		start_tween()
 
 func start_tween():
-	print("starting TWEEN")
 	var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_loops(1).set_parallel(false)
 	tween.tween_property($AnimatableBody2D, "position", offset,duration /2)
