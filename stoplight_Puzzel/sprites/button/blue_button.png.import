@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rybqn2m4u7dc"
-path="res://.godot/imported/red_button.png-61fd993062ceeb0b4081ca9ffdb0412d.ctex"
+uid="uid://yw402eaeedpo"
+path="res://.godot/imported/blue_button.png-f4ca374c41d3ada2d0fe68a211f75fe7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://stoplight_Puzzel/sprite/button/red_button.png"
-dest_files=["res://.godot/imported/red_button.png-61fd993062ceeb0b4081ca9ffdb0412d.ctex"]
+source_file="res://stoplight_Puzzel/sprites/button/blue_button.png"
+dest_files=["res://.godot/imported/blue_button.png-f4ca374c41d3ada2d0fe68a211f75fe7.ctex"]
 
 [params]
 

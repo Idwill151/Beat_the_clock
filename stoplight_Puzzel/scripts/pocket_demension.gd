@@ -20,6 +20,7 @@ func _process(delta: float) -> void:
 func _button_pressed(color:String):
 	current_buttons.append(color)
 	if current_buttons.size() == 4:
+		print(current_buttons)
 		if answer == current_buttons:
 			do_win()
 		else:
