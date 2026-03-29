@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if openable and Input.is_key_pressed(KEY_UP):
 		print("You can go into the next room")
 		print("that room is ")
@@ -22,8 +22,10 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	openable = true
+	if body.name == "Player":
+		openable = true
 
 
 func _on_body_exited(body: Node2D) -> void:
-	openable = false
+	if body.name == "Player":
+		openable = false
