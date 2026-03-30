@@ -2,6 +2,7 @@ extends Node2D
 
 var cur_level_root: Node = null
 var cur_level_path = "res://level1/scenes/level_1.tscn"
+var level1_path = "res://level1/scenes/level_1.tscn"
 
 var position_dict = {}
 
@@ -9,7 +10,7 @@ var position_dict = {}
 func _ready() -> void:
 	cur_level_root = get_node("level")
 	await load_level(cur_level_path)
-	$Timer.wait_time = 5
+	$Timer.wait_time = 40
 	$Timer.one_shot = true
 	$Timer.start()
 	$Timer.timeout.connect(_on_timer_timeout)
@@ -17,16 +18,18 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	$CanvasLayer/timerLabel.text = str(ceil($Timer.time_left))
 
 func _on_timer_timeout():
-	print("Timeout and restart evel")
+	$Timer.wait_time = 40
+	$Timer.one_shot = true
+	#Maybe clear dict is an artistic choice
+	
+	load_level(level1_path)
+	$Timer.start()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func load_level(level:String,_first_load = false):
-	$Timer.wait_time = 5
-	$Timer.one_shot = true
-	$Timer.start()
 	
 	if cur_level_root:
 		cur_level_root.queue_free()

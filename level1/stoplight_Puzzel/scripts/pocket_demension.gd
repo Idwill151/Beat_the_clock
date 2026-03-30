@@ -25,7 +25,6 @@ func _process(delta: float) -> void:
 func _button_pressed(color:String):
 	current_buttons.append(color)
 	if current_buttons.size() == 4:
-		print(current_buttons)
 		if answer == current_buttons:
 			do_win()
 		else:
@@ -34,7 +33,6 @@ func _button_pressed(color:String):
 			current_buttons.clear()
 
 func do_win():
-	print("good job sport you win")
 	get_node("sheild").visible = true
 
 func leave_room(dest:String,old_pos: Vector2):
