@@ -8,45 +8,54 @@ extends CharacterBody2D
 # Attack Variables
 @export var attack_range: float = 40.0
 @export var attack_cooldown: float = 1.0
+@export var attack_damage: int = 10 
 var can_attack: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast: RayCast2D = $AnimatedSprite2D/RayCast2D
 @onready var timer = $Timer 
 @onready var hurtbox = $Hurtbox
-@onready var parrybox = $Parrybox
 
+# Weapon hitbox setup
+@onready var weapon_hitbox = $Parrybox 
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 
 var right_bounds: Vector2
 var left_bounds: Vector2
 
-# Added ATTACK state
 enum States {
 	WANDER,
 	CHASE,
-	ATTACK
+	ATTACK,
+	STAGGER 
 }
 var current_state = States.WANDER
 
 func _ready() -> void:
-	# The enemy will pace around until the player is within reach
 	left_bounds = self.position + Vector2(-125, 0)
 	right_bounds = self.position + Vector2(125, 0)
 	update_facing_direction()
+	
+	weapon_hitbox.monitoring = false
+	weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 
 func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
+	
+	if current_state == States.STAGGER:
+		velocity.x = move_toward(velocity.x, 0, ACCELERATION * delta)
+		move_and_slide()
+		return
+		
 	change_direction() 
-	check_attack_range() # Check if close enough to attack
+	check_attack_range()
 	handle_movement(delta)
-	update_animation()   # Update the sprite's animation frame
+	update_animation()
 	look_for_player()
 
 func look_for_player():
-	# Only look for the player if we aren't currently attacking them
-	if current_state != States.ATTACK:
+	if current_state != States.ATTACK and current_state != States.STAGGER:
 		if ray_cast.is_colliding():
 			var collider = ray_cast.get_collider()
 			if collider == player:
@@ -64,65 +73,97 @@ func stop_chase()-> void:
 	if timer.time_left <= 0:
 		timer.start()
 
-#function to handle transition to Attack State
 func check_attack_range() -> void:
 	if current_state == States.CHASE or current_state == States.ATTACK:
 		var distance_to_player = global_position.distance_to(player.global_position)
 		
 		if distance_to_player <= attack_range:
-			current_state = States.ATTACK
-			if can_attack:
+			if can_attack and current_state != States.ATTACK:
 				perform_attack()
 		elif current_state == States.ATTACK:
-			# Player ran away, go back to chasing
 			current_state = States.CHASE
 
-# Handle the attack
 func perform_attack() -> void:
 	can_attack = false
-	print("Attacking the player!")
-	player.take_damage(10)
-	# Wait for the cooldown to finish before attacking again
+	current_state = States.ATTACK
+	sprite.play("attack")
+	
+	await get_tree().create_timer(0.3).timeout 
+	
+	if current_state == States.STAGGER:
+		return
+		
+	weapon_hitbox.monitoring = true
+	
+	await get_tree().create_timer(0.2).timeout
+	weapon_hitbox.monitoring = false 
+	
+	if current_state == States.ATTACK:
+		current_state = States.CHASE
+		
 	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+
+func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
+	if body == player and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
+
+func stagger() -> void:
+	print("Enemy got parried and is staggered!")
+	current_state = States.STAGGER
+	weapon_hitbox.monitoring = false 
+	
+	sprite.modulate = Color(1, 0.3, 0.3) 
+	
+	var knockback_dir = -sign(player.global_position.x - global_position.x)
+	velocity.x = knockback_dir * 300 
+	velocity.y = -150 
+	
+	var tween = create_tween()
+	tween.tween_property(sprite, "scale", Vector2(1.3, 0.7), 0.1)
+	tween.tween_property(sprite, "scale", Vector2(1.0, 1.0), 0.4)\
+		.set_trans(Tween.TRANS_BOUNCE)\
+		.set_ease(Tween.EASE_OUT)
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	sprite.modulate = Color(1, 1, 1) 
+	current_state = States.CHASE
 	can_attack = true
 
 func handle_movement(delta: float) -> void:
 	var target_speed = 0
-	
-	# Determine speed based on state
 	if current_state == States.WANDER:
 		target_speed = SPEED
 	elif current_state == States.CHASE:
 		target_speed = CHASE_SPEED
 	elif current_state == States.ATTACK:
-		target_speed = 0 # Stop moving to attack
+		target_speed = 0 
 	
-	# Apply horizontal movement
 	velocity.x = move_toward(velocity.x, direction.x * target_speed, ACCELERATION * delta)
-	
 	move_and_slide()
 
-# Function to manage which animation is playing
 func update_animation() -> void:
 	if current_state == States.ATTACK:
-		sprite.play("attack")
-	elif abs(velocity.x) > 5: # If moving fast enough, play run
+		pass 
+	elif current_state == States.STAGGER:
+		sprite.play("idle") 
+	elif abs(velocity.x) > 5: 
 		sprite.play("run")
-	else: # If standing still, play idle
+	else: 
 		sprite.play("idle")
 
 func change_direction()-> void:
 	if current_state == States.WANDER:
-		if direction.x > 0: # Moving right
+		if direction.x > 0: 
 			if position.x >= right_bounds.x:
 				direction = Vector2(-1, 0)
 				update_facing_direction()
-		else: # Moving left
+		else: 
 			if position.x <= left_bounds.x:
 				direction = Vector2(1, 0)
 				update_facing_direction()
 	elif current_state == States.CHASE or current_state == States.ATTACK:
-		# Always face the player while chasing or attacking
 		var dir_to_player = sign(player.global_position.x - global_position.x)
 		if dir_to_player == 0:
 			direction = Vector2(dir_to_player, 0)
@@ -143,4 +184,3 @@ func handle_gravity(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	if current_state != States.ATTACK:
 		current_state = States.WANDER
-		

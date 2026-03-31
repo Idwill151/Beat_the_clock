@@ -8,6 +8,13 @@ extends CharacterBody2D
 @export var right_hand_item: Item
 var current_health: int = max_health
 
+#parry variables
+@export var parry_window: float = 0.2 
+var is_parrying: bool = false
+var is_blocking: bool = false
+
+
+
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
@@ -20,15 +27,17 @@ var has_sheild = false
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	# Add the gravity.
-	if velocity.x > 1 or velocity.x < -1:
-		body_animation.animation = "run"
-		left_arm_animation.animation = "sword_run"
-		right_arm_animation.animation = cur_right_animattion
-	else:
-		body_animation.animation = "idle"
-		left_arm_animation.animation = "sword_run" 
-		right_arm_animation.animation = "blank"
+	#if velocity.x > 1 or velocity.x < -1:
+		#body_animation.animation = "run"
+		#left_arm_animation.animation = "sword_run"
+		#right_arm_animation.animation = cur_right_animattion
+	#else:
+		#body_animation.animation = "idle"
+		#left_arm_animation.animation = "sword_run" 
+		#right_arm_animation.animation = "blank"
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -45,11 +54,35 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
-	if Input.is_action_just_pressed("attack") and !is_attacking:
+	if Input.is_action_just_pressed("attack") and !is_attacking and !is_parrying and !is_blocking:
 		attack()
-	if Input.is_action_just_pressed("parry"):
+	#Input logic for parrying
+	if Input.is_action_just_pressed("parry") and !is_parrying:
 		parry()
+	if Input.is_action_just_pressed("parry") and not is_parrying:
+		is_blocking = true
 		
+	if Input.is_action_just_pressed("parry"):
+		is_blocking = false
+	if velocity.x != 0:
+		body_animation.animation = "run"
+		left_arm_animation.animation = "sword_run"
+	else:
+		body_animation.animation = "idle"
+		left_arm_animation.animation = "sword_run"
+		
+	# Right Arm (Shield / Parry)
+	if is_parrying:
+		pass 
+	elif is_blocking:
+		right_arm_animation.animation = cur_right_animattion 
+	else:
+		# Not blocking or parrying: Show shield if running, hide if idle
+		if velocity.x != 0:
+			right_arm_animation.animation = cur_right_animattion 
+		else:
+			right_arm_animation.animation = "blank"
+			
 	if direction == 1.0:
 		body_animation.flip_h = false
 		left_arm_animation.flip_h = false
@@ -99,15 +132,28 @@ func attack():
 	left_arm_animation.visible = true
 	
 func parry():
+	is_parrying = true
 	right_arm_animation.play("parry")
+	#Creating a temporary timer for the parry window
+	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
-
+func _on_parry_window_closed():
+	is_parrying = false
 func obtain_sheild():
 	has_sheild = true
 	cur_right_animattion = "sheild"
 
 func take_damage(amount:int) -> void:
+	if is_parrying:
+		print("Perfect parry! 0 damage taken.")
+		return
+	elif is_blocking:
+		print("Blocked! Damage taken")
+		amount = int(amount * 0.5)
+	else:
+		print("Direct hit!")
+	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
 	print("Player health: ", current_health)
