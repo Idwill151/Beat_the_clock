@@ -4,6 +4,10 @@ extends CharacterBody2D
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
 @onready var sword: Sprite2D = $sword
 
+@export var max_health: int = 100
+var current_health: int = max_health
+
+
 var can_move = true
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -101,4 +105,13 @@ func parry():
 func obtain_sheild():
 	has_sheild = true
 	cur_right_animattion = "sheild"
+
+func take_damage(amount:int) -> void:
+	current_health -= amount
+	current_health = clamp(current_health, 0, max_health)
+	print("Player health: ", current_health)
+	if current_health <= 0:
+		die()
+func die() -> void:
+	queue_free()
 		
