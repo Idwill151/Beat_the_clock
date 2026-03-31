@@ -16,10 +16,6 @@ var can_attack: bool = true
 @onready var hurtbox = $Hurtbox
 @onready var parrybox = $Parrybox
 
-#buffer
-var l_cancel = 0
-var cooldown = 0
-var shield_buffer = 0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 

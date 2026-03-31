@@ -5,9 +5,10 @@ extends CharacterBody2D
 @onready var sword: Sprite2D = $sword
 
 @export var max_health: int = 100
+@export var right_hand_item: Item
 var current_health: int = max_health
 
-
+var time : float = 0
 var can_move = true
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -114,4 +115,8 @@ func take_damage(amount:int) -> void:
 		die()
 func die() -> void:
 	queue_free()
+
+
+	
+ 
 		

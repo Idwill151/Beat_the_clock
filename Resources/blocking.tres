@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dww1w82xomc0l"]
+
+[ext_resource type="Texture2D" uid="uid://bkk34apfrk3by" path="res://player/Sprites/sheild.png" id="1_lk1ci"]
+[ext_resource type="Script" uid="uid://cmee6hgvkv8hm" path="res://item.gd" id="2_vd3cj"]
+
+[resource]
+script = ExtResource("2_vd3cj")
+name = "Block"
+texture = ExtResource("1_lk1ci")
+icon = ExtResource("1_lk1ci")
+animation = "sheild"
+metadata/_custom_type_script = "uid://cmee6hgvkv8hm"

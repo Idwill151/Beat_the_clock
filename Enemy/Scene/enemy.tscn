@@ -174,7 +174,7 @@ position = Vector2(168, 71)
 sprite_frames = SubResource("SpriteFrames_rtngf")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.129188
+frame_progress = 0.3545143
 
 [node name="RayCast2D" type="RayCast2D" parent="AnimatedSprite2D"]
 target_position = Vector2(-125, 0)
