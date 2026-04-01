@@ -4,6 +4,9 @@ extends CharacterBody2D
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
 @onready var sword: Sprite2D = $sword
 
+@onready var parry_shape = $PlayerParrybox/ParryShape
+@onready var sword_hitbox = $sword/SwordHitbox/SwordShape
+
 @export var max_health: int = 100
 @export var right_hand_item: Item
 var current_health: int = max_health
@@ -57,12 +60,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack") and !is_attacking and !is_parrying and !is_blocking:
 		attack()
 	#Input logic for parrying
+	# Tap the button to trigger the parry window
 	if Input.is_action_just_pressed("parry") and !is_parrying:
 		parry()
-	if Input.is_action_just_pressed("parry") and not is_parrying:
-		is_blocking = true
 		
-	if Input.is_action_just_pressed("parry"):
+	# Hold the button to block 
+	if Input.is_action_pressed("parry"):
+		is_blocking = true
+	else:
 		is_blocking = false
 	if velocity.x != 0:
 		body_animation.animation = "run"
@@ -103,33 +108,30 @@ func update_weapon_position():
 func attack():
 	if is_attacking:
 		return
-	left_arm_animation.visible = false
+	
 	is_attacking = true
 	sword.visible = true
+	left_arm_animation.visible = false
 	
-	var start_angle
-	var end_angle
-
-	if direction == 1:
-		start_angle = deg_to_rad(-90)
-		end_angle   = deg_to_rad(90)
-	else:
-		start_angle = deg_to_rad(90)
-		end_angle   = deg_to_rad(-90)
-
+	
+	sword_hitbox.disabled = false
+	
+	var start_angle = deg_to_rad(-90) if direction == 1 else deg_to_rad(90)
+	var end_angle = deg_to_rad(90) if direction == 1 else deg_to_rad(-90)
 	sword.rotation = start_angle
 
 	var tween = create_tween()
-	tween.tween_property(sword, "rotation", end_angle, 0.5)\
-		.set_trans(Tween.TRANS_CUBIC)\
-		.set_ease(Tween.EASE_OUT)
+	tween.tween_property(sword, "rotation", end_angle, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
 
+	
+	sword_hitbox.disabled = true
+	
 	sword.visible = false
-	sword.rotation = 0
 	is_attacking = false
 	left_arm_animation.visible = true
+	
 	
 func parry():
 	is_parrying = true
@@ -138,11 +140,12 @@ func parry():
 	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
+	
 func _on_parry_window_closed():
 	is_parrying = false
 func obtain_sheild():
 	has_sheild = true
-	cur_right_animattion = "sheild"
+	parry_shape.disabled = true
 
 func take_damage(amount:int) -> void:
 	if is_parrying:
@@ -162,7 +165,21 @@ func take_damage(amount:int) -> void:
 func die() -> void:
 	queue_free()
 
-
-	
- 
+func _on_player_parrybox_area_entered(area: Area2D) -> void:
+	# Check if the thing hitting our parry box is tagged as an enemy attack
+	if area.is_in_group("enemy_attacks"):
+		print("SUCCESSFUL PARRY!")
 		
+		# Find the Enemy root node 
+		var enemy = area.owner
+		
+		if enemy.has_method("stagger"):
+			enemy.stagger()
+
+
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	
+	# Check if the thing touching our body is an enemy attack
+	if area.is_in_group("enemy_attacks"):
+		var damage_taken = 10
+		take_damage(damage_taken)

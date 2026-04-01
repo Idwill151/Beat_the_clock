@@ -4,9 +4,9 @@ extends CharacterBody2D
 @export var SPEED: int = 50
 @export var CHASE_SPEED: int = 150
 @export var ACCELERATION: int = 300
-
+@export var parry_window: float = 0.5
 # Attack Variables
-@export var attack_range: float = 40.0
+@export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
 @export var attack_damage: int = 10 
 var can_attack: bool = true
@@ -17,7 +17,10 @@ var can_attack: bool = true
 @onready var hurtbox = $Hurtbox
 
 # Weapon hitbox setup
-@onready var weapon_hitbox = $Parrybox 
+@onready var weapon_hitbox = $WeaponHitbox
+@onready var weapon_shape = $WeaponHitbox/WeaponShape
+
+var health: int = 100
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 
@@ -28,7 +31,8 @@ enum States {
 	WANDER,
 	CHASE,
 	ATTACK,
-	STAGGER 
+	STAGGER,
+	PARRY
 }
 var current_state = States.WANDER
 
@@ -38,7 +42,7 @@ func _ready() -> void:
 	update_facing_direction()
 	
 	weapon_hitbox.monitoring = false
-	weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
+	#weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 
 func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
@@ -75,6 +79,11 @@ func stop_chase()-> void:
 
 func check_attack_range() -> void:
 	if current_state == States.CHASE or current_state == States.ATTACK:
+	
+		if not is_instance_valid(player):
+			current_state = States.WANDER
+			return
+			
 		var distance_to_player = global_position.distance_to(player.global_position)
 		
 		if distance_to_player <= attack_range:
@@ -82,21 +91,37 @@ func check_attack_range() -> void:
 				perform_attack()
 		elif current_state == States.ATTACK:
 			current_state = States.CHASE
-
+			
 func perform_attack() -> void:
 	can_attack = false
 	current_state = States.ATTACK
 	sprite.play("attack")
 	
+	# Wait for the animation wind-up (the frames before the sword swings)
 	await get_tree().create_timer(0.3).timeout 
 	
 	if current_state == States.STAGGER:
 		return
 		
-	weapon_hitbox.monitoring = true
+	# TURN THE HITBOX ON! (This forces the hit to calculate)
+	weapon_shape.disabled = false
 	
+	# Keep the hitbox alive for a split second while the sword finishes its arc
 	await get_tree().create_timer(0.2).timeout
+	
+	# TURN THE HITBOX OFF!
+	weapon_shape.disabled = true 
+	
+	if current_state == States.ATTACK:
+		current_state = States.CHASE
+		
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+	
+	await get_tree().create_timer(0.2).timeout 
 	weapon_hitbox.monitoring = false 
+	
+	await get_tree().create_timer(0.2).timeout 
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
@@ -104,9 +129,9 @@ func perform_attack() -> void:
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
 
-func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
-	if body == player and body.has_method("take_damage"):
-		body.take_damage(attack_damage)
+#func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
+#	if body == player and body.has_method("take_damage"):
+#		body.take_damage(attack_damage)
 
 func stagger() -> void:
 	print("Enemy got parried and is staggered!")
@@ -164,10 +189,15 @@ func change_direction()-> void:
 				direction = Vector2(1, 0)
 				update_facing_direction()
 	elif current_state == States.CHASE or current_state == States.ATTACK:
-		var dir_to_player = sign(player.global_position.x - global_position.x)
-		if dir_to_player == 0:
-			direction = Vector2(dir_to_player, 0)
-			update_facing_direction()
+		if is_instance_valid(player):
+			var dir_to_player = sign(player.global_position.x - global_position.x)
+			if dir_to_player == 0:
+				direction = Vector2(dir_to_player, 0)
+				update_facing_direction()
+		else:
+			#iF the player is dead wander.
+			current_state = States.WANDER
+		
 
 func update_facing_direction() -> void:
 	if direction.x > 0:
@@ -184,3 +214,35 @@ func handle_gravity(delta: float) -> void:
 func _on_timer_timeout() -> void:
 	if current_state != States.ATTACK:
 		current_state = States.WANDER
+
+func take_damage(amount:int) -> void:
+	health -= amount
+	print("Enemy took damage! Health: ", health)
+	
+	if health <= 0:
+		queue_free()
+func parry() -> void:
+	current_state = States.PARRY
+	sprite.play("parry") 
+	
+	# Creating a temporary timer for the parry window
+	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
+	
+	# Wait for the animation to finish
+	await sprite.animation_finished
+	
+	if current_state == States.PARRY:
+		current_state = States.CHASE
+
+func _on_parry_window_closed() -> void:
+	
+	pass
+#Triggered when a weapon hits the main body
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player_attacks"):
+		take_damage(20)
+
+
+func _on_parrybox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("player_attacks"):
+		parry()

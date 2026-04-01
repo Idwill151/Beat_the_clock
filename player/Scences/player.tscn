@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=44 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -299,8 +299,17 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bp0t2"]
-size = Vector2(25, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7q5sw"]
+size = Vector2(23, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gi5tg"]
+size = Vector2(10, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gi5tg"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kkcsl"]
+size = Vector2(12.000001, 25.333334)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_yfn50")
@@ -316,7 +325,7 @@ frame_progress = 0.011825597
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_jw7e8")
-animation = &"no_weapon"
+animation = &"sword_run"
 autoplay = "no_weapon"
 
 [node name="right_arm_animation" type="AnimatedSprite2D" parent="."]
@@ -325,12 +334,31 @@ position = Vector2(-2, -3)
 sprite_frames = SubResource("SpriteFrames_qxu5t")
 animation = &"sheild"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.5, 1)
-shape = SubResource("RectangleShape2D_bp0t2")
-
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_7q5sw")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(-2, -3)
+collision_layer = 0
+collision_mask = 8
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(2, 3)
+shape = SubResource("RectangleShape2D_gi5tg")
+debug_color = Color(0.8425129, 0.23532963, 0.74668676, 0.41960785)
+
+[node name="PlayerParrybox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 9
+
+[node name="ParryShape" type="CollisionShape2D" parent="PlayerParrybox"]
+position = Vector2(12, 3)
+shape = SubResource("CircleShape2D_gi5tg")
+disabled = true
 
 [node name="sword" type="Sprite2D" parent="."]
 visible = false
@@ -338,3 +366,15 @@ texture_filter = 1
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("8_n0f5m")
 flip_h = true
+
+[node name="SwordHitbox" type="Area2D" parent="sword" groups=["player_attacks"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="SwordShape" type="CollisionShape2D" parent="sword/SwordHitbox"]
+position = Vector2(-0.6666665, -2.0000005)
+shape = SubResource("RectangleShape2D_kkcsl")
+debug_color = Color(0.627451, 0.5294118, 0.03137255, 0.8117647)
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_entered" from="PlayerParrybox" to="." method="_on_player_parrybox_area_entered"]

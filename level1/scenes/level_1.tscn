@@ -398,21 +398,21 @@ duration = 2
 
 [node name="TalkNpc" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(86, 496)
-dialogue = "/Users/bayasgalanzorigt/Documents/GitHub/Beat_the_clock/level1/Dialouge/startMovingPlatform.dialogue"
+dialogue = "res://level1/Dialouge/startMovingPlatform.dialogue"
 
 [node name="TalkNpc2" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(1918, 496)
-dialogue = "/Users/bayasgalanzorigt/Documents/GitHub/Beat_the_clock/level1/Dialouge/getASheild.dialogue"
+dialogue = "res://level1/Dialouge/getASheild.dialogue"
 
 [node name="Doors" type="Node2D" parent="."]
 
 [node name="Door" parent="Doors" instance=ExtResource("5_naonr")]
 position = Vector2(49, 66)
-destination = "/Users/bayasgalanzorigt/Documents/GitHub/Beat_the_clock/level1/stoplight_Puzzel/Scences/pocket_demension.tscn"
+destination = "res://level1/stoplight_Puzzel/Scences/pocket_demension.tscn"
 
 [node name="Player" parent="." instance=ExtResource("7_mhha0")]
 position = Vector2(1983, 488)
 
 [node name="Enemy" parent="." node_paths=PackedStringArray("player") instance=ExtResource("8_n30ak")]
-position = Vector2(2181, 453)
+position = Vector2(2175, 512)
 player = NodePath("../Player")
