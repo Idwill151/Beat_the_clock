@@ -97,19 +97,19 @@ func perform_attack() -> void:
 	current_state = States.ATTACK
 	sprite.play("attack")
 	
-	# Wait for the animation wind-up (the frames before the sword swings)
+	# Wait for the animation wind-up 
 	await get_tree().create_timer(0.3).timeout 
 	
 	if current_state == States.STAGGER:
 		return
 		
-	# TURN THE HITBOX ON! (This forces the hit to calculate)
+	
 	weapon_shape.disabled = false
 	
-	# Keep the hitbox alive for a split second while the sword finishes its arc
-	await get_tree().create_timer(0.2).timeout
+
+	await get_tree().create_timer(0.3).timeout
 	
-	# TURN THE HITBOX OFF!
+	
 	weapon_shape.disabled = true 
 	
 	if current_state == States.ATTACK:
