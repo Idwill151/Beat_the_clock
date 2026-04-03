@@ -21,7 +21,7 @@ var is_blocking: bool = false
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -450.0
 var is_attacking = false
 var direction = 14
 var cur_right_animattion = "blank"
@@ -145,6 +145,7 @@ func _on_parry_window_closed():
 	is_parrying = false
 func obtain_sheild():
 	has_sheild = true
+	cur_right_animattion = "sheild"
 	parry_shape.disabled = true
 
 func take_damage(amount:int) -> void:
