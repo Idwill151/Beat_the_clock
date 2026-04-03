@@ -66,7 +66,7 @@ parry={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://level1/Dialouge/getASheild.dialogue", "res://level1/Dialouge/startMovingPlatform.dialogue")
+locale/translations_pot_files=PackedStringArray("res://level1/Dialouge/startMovingPlatform.dialogue")
 
 [rendering]
 

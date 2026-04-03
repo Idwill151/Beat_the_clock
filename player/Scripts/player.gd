@@ -16,8 +16,6 @@ var current_health: int = max_health
 var is_parrying: bool = false
 var is_blocking: bool = false
 
-
-
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
