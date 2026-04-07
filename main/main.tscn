@@ -7,7 +7,7 @@
 script = ExtResource("1_pjrb6")
 
 [node name="level" parent="." instance=ExtResource("1_53q0u")]
-position = Vector2(-201, 19)
+position = Vector2(50, 50)
 
 [node name="Timer" type="Timer" parent="."]
 
@@ -16,3 +16,5 @@ position = Vector2(-201, 19)
 [node name="timerLabel" type="Label" parent="CanvasLayer"]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]

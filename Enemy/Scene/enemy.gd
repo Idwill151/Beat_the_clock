@@ -15,12 +15,14 @@ var can_attack: bool = true
 @onready var ray_cast: RayCast2D = $AnimatedSprite2D/RayCast2D
 @onready var timer = $Timer 
 @onready var hurtbox = $Hurtbox
-
+@onready var health_bar = $Healthbar
 # Weapon hitbox setup
 @onready var weapon_hitbox = $WeaponHitbox
 @onready var weapon_shape = $WeaponHitbox/WeaponShape
 
 var health: int = 100
+var max_health: int = 100
+var min_health: int = 0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 
@@ -40,7 +42,8 @@ func _ready() -> void:
 	left_bounds = self.position + Vector2(-125, 0)
 	right_bounds = self.position + Vector2(125, 0)
 	update_facing_direction()
-	
+	health_bar.max_value = max_health
+	health_bar.value = health
 	weapon_hitbox.monitoring = false
 	#weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 
@@ -218,7 +221,7 @@ func _on_timer_timeout() -> void:
 func take_damage(amount:int) -> void:
 	health -= amount
 	print("Enemy took damage! Health: ", health)
-	
+	health_bar.value = health
 	if health <= 0:
 		queue_free()
 func parry() -> void:
@@ -240,7 +243,7 @@ func _on_parry_window_closed() -> void:
 #Triggered when a weapon hits the main body
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_attacks"):
-		take_damage(20)
+		take_damage(7)
 
 
 func _on_parrybox_area_entered(area: Area2D) -> void:

@@ -3,11 +3,14 @@ extends CharacterBody2D
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
 @onready var sword: Sprite2D = $sword
-
+#Health bar
+@onready var health_bar = $Healthbar
 @onready var parry_shape = $PlayerParrybox/ParryShape
 @onready var sword_hitbox = $sword/SwordHitbox/SwordShape
 
+@export var health: int = 100
 @export var max_health: int = 100
+@export var min_health: int = 0
 @export var right_hand_item: Item
 var current_health: int = max_health
 
@@ -27,6 +30,12 @@ var direction = 14
 var cur_right_animattion = "blank"
 var has_sheild = false
 
+func _ready():
+
+	health_bar.max_value = max_health
+
+	health_bar.value = current_health
+	
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
@@ -160,6 +169,7 @@ func take_damage(amount:int) -> void:
 	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
+	health_bar.value = current_health
 	print("Player health: ", current_health)
 	if current_health <= 0:
 		die()

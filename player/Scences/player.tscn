@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=45 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://2rfdl5s2ldoo" path="res://player/Sprites/left_hand.png" id="5_26jep"]
 [ext_resource type="Texture2D" uid="uid://bkk34apfrk3by" path="res://player/Sprites/sheild.png" id="7_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://ohn7r1fuy676" path="res://player/Sprites/sword.png" id="8_n0f5m"]
+[ext_resource type="PackedScene" uid="uid://b8erjtlihrw5i" path="res://healthbar.tscn" id="9_7q5sw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0f5m"]
 atlas = ExtResource("1_5xvqy")
@@ -375,6 +376,14 @@ collision_mask = 0
 position = Vector2(-0.6666665, -2.0000005)
 shape = SubResource("RectangleShape2D_kkcsl")
 debug_color = Color(0.627451, 0.5294118, 0.03137255, 0.8117647)
+
+[node name="Healthbar" parent="." instance=ExtResource("9_7q5sw")]
+z_index = 10
+offset_left = -27.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -16.0
+value = 60.0
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_entered" from="PlayerParrybox" to="." method="_on_player_parrybox_area_entered"]
