@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 		attack()
 	#Input logic for parrying
 	# Tap the button to trigger the parry window
-	if Input.is_action_just_pressed("parry") and !is_parrying:
+	if has_sheild and Input.is_action_just_pressed("parry") and !is_parrying:
 		parry()
 		
 	# Hold the button to block 
