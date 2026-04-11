@@ -1458,22 +1458,22 @@ tile_set = SubResource("TileSet_bqros")
 [node name="buttons" type="Node2D" parent="."]
 
 [node name="blue_button" parent="buttons" instance=ExtResource("2_ew5gt")]
-position = Vector2(390, 312)
+position = Vector2(401, 320)
 regular_texture = ExtResource("4_sx5fa")
 pressed_texture = ExtResource("5_3ry46")
 
 [node name="green_button" parent="buttons" instance=ExtResource("2_ew5gt")]
-position = Vector2(558, 313)
+position = Vector2(561, 320)
 regular_texture = ExtResource("6_7ioth")
 pressed_texture = ExtResource("5_3ry46")
 
 [node name="red_button" parent="buttons" instance=ExtResource("2_ew5gt")]
-position = Vector2(722, 313)
+position = Vector2(721, 320)
 regular_texture = ExtResource("8_a4nxv")
 pressed_texture = ExtResource("5_3ry46")
 
 [node name="white_button" parent="buttons" instance=ExtResource("2_ew5gt")]
-position = Vector2(895, 312)
+position = Vector2(897, 320)
 regular_texture = ExtResource("10_pbpfv")
 pressed_texture = ExtResource("5_3ry46")
 

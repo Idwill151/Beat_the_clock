@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dumw668bkoaof" path="res://level1/stoplight_Puzzel/sprites/button/black_button_down.png" id="5_bjton"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_afg43"]
-size = Vector2(64, 16)
+size = Vector2(64, 2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pgg5x"]
 size = Vector2(62, 9)
@@ -25,6 +25,7 @@ region_enabled = true
 region_rect = Rect2(62, 0, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_afg43")
 
 [node name="Area2D" type="Area2D" parent="AnimatableBody2D"]
@@ -34,7 +35,7 @@ position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_pgg5x")
 
 [node name="button" parent="AnimatableBody2D" instance=ExtResource("3_jff3k")]
-position = Vector2(25, -14)
+position = Vector2(25, -10)
 regular_texture = ExtResource("4_bxfng")
 pressed_texture = ExtResource("5_bjton")
 

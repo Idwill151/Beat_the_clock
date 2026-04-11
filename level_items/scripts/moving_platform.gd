@@ -7,19 +7,25 @@ extends Node2D
 
 var on_platform = false
 var moving = false
+var target_position := Vector2.ZERO
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	button.pressed.connect(decide_if_move)
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _physics_process(delta):
+	if target_position.y < $AnimatableBody2D.position.y:
+		# moving UP → ignore player
+		$AnimatableBody2D.set_collision_mask_value(1, false)
+	else:
+		# moving DOWN → collide with player
+		$AnimatableBody2D.set_collision_mask_value(1, true)
 
 func start_tween():
 	var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_loops(1).set_parallel(false)
-	tween.tween_property($AnimatableBody2D, "position", offset,duration /2)
-	tween.tween_property($AnimatableBody2D, "position", Vector2.ZERO,duration/2)
+	tween.tween_property(self, "target_position", offset, duration/2)
+	tween.tween_property(self, "target_position", Vector2.ZERO, duration/2)
 	await tween.finished
 	moving = false
 	button.change_sprite(false)
