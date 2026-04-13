@@ -1,0 +1,105 @@
+[gd_scene load_steps=10 format=3 uid="uid://dkrl4k7xa45kj"]
+
+[ext_resource type="Script" uid="uid://c5jaybsy3ymju" path="res://math_puzzle_room.gd" id="1_ip00c"]
+[ext_resource type="Texture2D" uid="uid://c3u6a6q36g8ld" path="res://10167856.png" id="2_13c41"]
+[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="3_fueso"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fueso"]
+radius = 57.14018
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_13c41"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fueso"]
+albedo_texture = ExtResource("2_13c41")
+
+[sub_resource type="SphereMesh" id="SphereMesh_xcalx"]
+material = SubResource("StandardMaterial3D_fueso")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13c41"]
+radius = 92.00543
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13c41"]
+size = Vector2(397, 47)
+
+[node name="MathPuzzleRoom" type="Node2D"]
+script = ExtResource("1_ip00c")
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(526, 462)
+scale = Vector2(0.33252394, 0.4329815)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+position = Vector2(138.33589, 321.02988)
+shape = SubResource("CircleShape2D_fueso")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Angleslider" type="HSlider" parent="UI"]
+offset_left = 678.0
+offset_top = 336.0
+offset_right = 970.0
+offset_bottom = 460.0
+max_value = 90.0
+value = 45.0
+
+[node name="SpeedSlider" type="HSlider" parent="UI"]
+offset_left = 98.0
+offset_top = 377.0
+offset_right = 406.0
+offset_bottom = 426.0
+min_value = 100.0
+max_value = 1500.0
+step = 10.0
+value = 600.0
+
+[node name="LaunchButton" type="Button" parent="UI"]
+offset_left = 354.0
+offset_top = 24.0
+offset_right = 717.0
+offset_bottom = 121.0
+text = "Solve this equation (y = ax^2 + c)
+Drop the ball"
+
+[node name="Ball" type="RigidBody2D" parent="."]
+position = Vector2(244, 93)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ball"]
+material = SubResource("CanvasItemMaterial_13c41")
+position = Vector2(280.99997, 142)
+scale = Vector2(-184.8075, 167.33676)
+mesh = SubResource("SphereMesh_xcalx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+position = Vector2(281, 141)
+shape = SubResource("CircleShape2D_13c41")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D"]
+offset_left = 26.0
+offset_top = 516.0
+offset_right = 461.0
+offset_bottom = 556.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(246.5, 535.5)
+shape = SubResource("RectangleShape2D_13c41")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(597, 2)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D2"]
+offset_left = 75.0
+offset_top = 514.0
+offset_right = 510.0
+offset_bottom = 554.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(273.5, 535.5)
+shape = SubResource("RectangleShape2D_13c41")
+
+[node name="Player" parent="." instance=ExtResource("3_fueso")]
+position = Vector2(68, 495)
+
+[connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
+[connection signal="pressed" from="UI/LaunchButton" to="." method="_on_launch_button_pressed"]
