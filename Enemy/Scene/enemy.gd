@@ -136,11 +136,22 @@ func perform_attack() -> void:
 #	if body == player and body.has_method("take_damage"):
 #		body.take_damage(attack_damage)
 
-func stagger() -> void:
-	print("Enemy got parried and is staggered!")
-	current_state = States.STAGGER
-	weapon_hitbox.monitoring = false 
+func stagger(has_sheild: bool) -> void:
+	#Check if getting parried by the shield
+	if not has_sheild:
+		print("Hit by something else, no stagger")
+		return	
+	else:
+		print("Enemy got parried and is staggered!")
+		current_state = States.STAGGER
+		weapon_hitbox.monitoring = false 
 	
+	#Take damage when blocked by shield
+		take_damage(25)
+	
+	if health <= 0:
+		return
+		
 	sprite.modulate = Color(1, 0.3, 0.3) 
 	
 	var knockback_dir = -sign(player.global_position.x - global_position.x)

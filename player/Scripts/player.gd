@@ -35,12 +35,23 @@ func _ready():
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health
+	#Turn off the parry hitbox
+	parry_shape.disabled = true
 	
 func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	#Only when having the shield the parry will work
+	if Input.is_action_just_pressed("parry") and !is_parrying and has_sheild:
+		parry()
+	#hold the button to block
+	if Input.is_action_just_pressed("parry") and has_sheild:
+		is_blocking =  true
+	else:
+		is_blocking = false
+			
 	# Add the gravity.
 	#if velocity.x > 1 or velocity.x < -1:
 		#body_animation.animation = "run"
@@ -70,11 +81,20 @@ func _physics_process(delta: float) -> void:
 		attack()
 	#Input logic for parrying
 	# Tap the button to trigger the parry window
-	if Input.is_action_just_pressed("parry") and !is_parrying:
+	#if Input.is_action_just_pressed("parry") and !is_parrying:
+		#parry()
+		
+	# Hold the button to block 
+	#if Input.is_action_pressed("parry"):
+		#is_blocking = true
+	#else:
+		#is_blocking = false
+	# Only when having the shield the parry will work
+	if Input.is_action_just_pressed("parry") and !is_parrying and has_sheild:
 		parry()
 		
 	# Hold the button to block 
-	if Input.is_action_pressed("parry"):
+	if Input.is_action_pressed("parry") and has_sheild:
 		is_blocking = true
 	else:
 		is_blocking = false
@@ -182,15 +202,24 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 		print("SUCCESSFUL PARRY!")
 		
 		# Find the Enemy root node 
-		var enemy = area.owner
+		var enemy = area.get_parent()
 		
-		if enemy.has_method("stagger"):
-			enemy.stagger()
+		if enemy and enemy.has_method("stagger"):
+			enemy.stagger(has_sheild)
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	
 	# Check if the thing touching our body is an enemy attack
 	if area.is_in_group("enemy_attacks"):
-		var damage_taken = 10
-		take_damage(damage_taken)
+		#check if the player is blocking
+		if is_blocking:
+			print("Attack blocked! Stagger enemy")
+		var enemy = area.get_parent()
+		
+		if enemy and enemy.has_method("stagger"):
+			enemy.stagger(has_sheild)
+			take_damage(5)
+		else:
+			print("Direct hit taken 10 damage")
+			take_damage(10)
