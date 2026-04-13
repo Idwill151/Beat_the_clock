@@ -19,8 +19,6 @@ var current_health: int = max_health
 var is_parrying: bool = false
 var is_blocking: bool = false
 
-
-
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
@@ -81,16 +79,7 @@ func _physics_process(delta: float) -> void:
 		attack()
 	#Input logic for parrying
 	# Tap the button to trigger the parry window
-	#if Input.is_action_just_pressed("parry") and !is_parrying:
-		#parry()
-		
-	# Hold the button to block 
-	#if Input.is_action_pressed("parry"):
-		#is_blocking = true
-	#else:
-		#is_blocking = false
-	# Only when having the shield the parry will work
-	if Input.is_action_just_pressed("parry") and !is_parrying and has_sheild:
+	if has_sheild and Input.is_action_just_pressed("parry") and !is_parrying:
 		parry()
 		
 	# Hold the button to block 

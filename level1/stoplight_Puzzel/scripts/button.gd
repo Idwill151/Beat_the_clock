@@ -21,18 +21,13 @@ func set_color(col:String):
 	
 func change_sprite(button_pressed:bool) -> void:
 	button_pressed_down = button_pressed
-	#var file_name = "res://stoplight_Puzzel/sprite/button/"
-	#file_name += color + "_button"
-	#if button_pressed:
-		#file_name += "_pressed"
-	#file_name += ".png"
-	#$Sprite2D.texture = load(file_name)
 	if button_pressed:
 		sprite_2d.texture = pressed_texture
 	else:
 		sprite_2d.texture = regular_texture
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == "Player" and  not button_pressed_down:
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	print("im entered")
+	if area.name == "SwordHitbox" and not button_pressed_down:
 		change_sprite(true)
 		emit_signal("pressed",color)

@@ -363,14 +363,16 @@ disabled = true
 
 [node name="sword" type="Sprite2D" parent="."]
 visible = false
+light_mask = 6
+visibility_layer = 6
 texture_filter = 1
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("8_n0f5m")
 flip_h = true
 
 [node name="SwordHitbox" type="Area2D" parent="sword" groups=["player_attacks"]]
-collision_layer = 4
-collision_mask = 0
+collision_layer = 6
+collision_mask = 6
 
 [node name="SwordShape" type="CollisionShape2D" parent="sword/SwordHitbox"]
 position = Vector2(-0.6666665, -2.0000005)
