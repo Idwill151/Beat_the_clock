@@ -17,7 +17,8 @@ var is_parrying: bool = false
 var is_blocking: bool = false
 
 
-
+var spawn_position: Vector2
+var fall_threshold: float = 700.0
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
@@ -27,20 +28,17 @@ var direction = 14
 var cur_right_animattion = "blank"
 var has_sheild = false
 
+func _ready() -> void:
+	spawn_position = global_position
 func _physics_process(delta: float) -> void:
+	if global_position.y > fall_threshold:
+		respawn()
+		return
 	if not can_move:
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	# Add the gravity.
-	#if velocity.x > 1 or velocity.x < -1:
-		#body_animation.animation = "run"
-		#left_arm_animation.animation = "sword_run"
-		#right_arm_animation.animation = cur_right_animattion
-	#else:
-		#body_animation.animation = "idle"
-		#left_arm_animation.animation = "sword_run" 
-		#right_arm_animation.animation = "blank"
+	
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -50,7 +48,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	direction = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
@@ -100,7 +97,21 @@ func _physics_process(delta: float) -> void:
 		update_weapon_position()
 
 	move_and_slide()
-
+func respawn():
+	global_position = spawn_position
+	
+	velocity = Vector2.ZERO
+	
+	current_health = max_health
+	is_attacking =false
+	is_parrying = false
+	is_blocking = false
+	
+	sword.visible = false
+	sword_hitbox.disabled = true
+	print("Respawning")
+	
+	
 func update_weapon_position():
 	sword.position.x = 12 * direction   # move left/right
 	sword.scale.x = direction           # flip sprite
