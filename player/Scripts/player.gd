@@ -30,7 +30,7 @@ var can_move = true
 const SPEED = 300.0
 const JUMP_VELOCITY = -450.0
 var is_attacking = false
-var direction = 14
+var direction = 1
 var cur_right_animattion = "blank"
 var has_sheild = false
 
@@ -63,9 +63,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	direction = Input.get_axis("left", "right")
-	if direction:
+
+	var temp_dir  = Input.get_axis("left", "right")
+	if temp_dir:
+		direction = temp_dir
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -101,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			right_arm_animation.animation = "blank"
 			
-	if direction == 1.0:
+	if direction == 1:
 		body_animation.flip_h = false
 		left_arm_animation.flip_h = false
 		right_arm_animation.flip_h = false
