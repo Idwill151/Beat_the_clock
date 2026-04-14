@@ -9,6 +9,8 @@ extends CharacterBody2D
 @export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
 @export var attack_damage: int = 10 
+@export var drop: PackedScene = preload("res://pick_up.tscn")
+
 var can_attack: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -234,7 +236,7 @@ func take_damage(amount:int) -> void:
 	print("Enemy took damage! Health: ", health)
 	health_bar.value = health
 	if health <= 0:
-		queue_free()
+		die()
 func parry() -> void:
 	current_state = States.PARRY
 	sprite.play("parry") 
@@ -260,3 +262,9 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 func _on_parrybox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_attacks"):
 		parry()
+func die():
+	if drop:
+		var drop_instance = drop.instantiate()
+		drop_instance.global_position = global_position
+		get_tree().current_scene.add_child(drop_instance)
+	queue_free()
