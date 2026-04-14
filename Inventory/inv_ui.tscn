@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://32ucmc0geqbm"]
+
+[ext_resource type="Script" uid="uid://df5ormscqohrf" path="res://inv_ui.gd" id="1_605em"]
+[ext_resource type="Texture2D" uid="uid://bgdanp2spkapl" path="res://Art/inventory-background.png" id="2_actet"]
+
+[node name="Inv_UI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_605em")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 356.0
+offset_bottom = 202.0
+texture = ExtResource("2_actet")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect"]
+layout_mode = 0
+offset_right = 75.0
+offset_bottom = 71.0

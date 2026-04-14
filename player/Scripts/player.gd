@@ -1,4 +1,7 @@
 extends CharacterBody2D
+
+@export var inv: Inv
+
 @onready var body_animation: AnimatedSprite2D = $body_animation
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
