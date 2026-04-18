@@ -201,7 +201,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qiucw"]
 size = Vector2(10.535156, 26.671875)
 
-[node name="Enemy" type="CharacterBody2D"]
+[node name="Enemy" type="CharacterBody2D" groups=["enemy_attacks"]]
 script = ExtResource("1_tsr0a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

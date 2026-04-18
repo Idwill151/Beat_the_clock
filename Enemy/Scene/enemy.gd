@@ -45,7 +45,7 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value = health
 	weapon_hitbox.monitoring = false
-	#weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
+	weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 
 func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
@@ -56,15 +56,17 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	change_direction() 
+	look_for_player()
 	check_attack_range()
 	handle_movement(delta)
 	update_animation()
-	look_for_player()
+	
 
 func look_for_player():
 	if current_state != States.ATTACK and current_state != States.STAGGER:
 		if ray_cast.is_colliding():
 			var collider = ray_cast.get_collider()
+			print("raycast collider", collider.name)
 			if collider == player:
 				chase_player()
 			elif current_state == States.CHASE:
@@ -88,7 +90,7 @@ func check_attack_range() -> void:
 			return
 			
 		var distance_to_player = global_position.distance_to(player.global_position)
-		
+		print("distance to player", distance_to_player,"state: ", current_state)
 		if distance_to_player <= attack_range:
 			if can_attack and current_state != States.ATTACK:
 				perform_attack()
@@ -104,16 +106,18 @@ func perform_attack() -> void:
 	await get_tree().create_timer(0.3).timeout 
 	
 	if current_state == States.STAGGER:
+		can_attack = true
 		return
 		
-	
+	weapon_hitbox.monitoring = true
 	weapon_shape.disabled = false
 	
-
+	#Activate hit window
 	await get_tree().create_timer(0.3).timeout
 	
 	
 	weapon_shape.disabled = true 
+	weapon_hitbox.monitoring = false
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
@@ -121,20 +125,20 @@ func perform_attack() -> void:
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
 	
-	await get_tree().create_timer(0.2).timeout 
-	weapon_hitbox.monitoring = false 
+	#await get_tree().create_timer(0.2).timeout 
+	#weapon_hitbox.monitoring = false 
 	
-	await get_tree().create_timer(0.2).timeout 
+	#await get_tree().create_timer(0.2).timeout 
 	
-	if current_state == States.ATTACK:
-		current_state = States.CHASE
+	#if current_state == States.ATTACK:
+		#current_state = States.CHASE
 		
-	await get_tree().create_timer(attack_cooldown).timeout
-	can_attack = true
+	#await get_tree().create_timer(attack_cooldown).timeout
+	#can_attack = true
 
-#func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
-#	if body == player and body.has_method("take_damage"):
-#		body.take_damage(attack_damage)
+func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
+	if body == player and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
 
 func stagger(has_sheild: bool) -> void:
 	#Check if getting parried by the shield
@@ -205,7 +209,7 @@ func change_direction()-> void:
 	elif current_state == States.CHASE or current_state == States.ATTACK:
 		if is_instance_valid(player):
 			var dir_to_player = sign(player.global_position.x - global_position.x)
-			if dir_to_player == 0:
+			if dir_to_player != 0:
 				direction = Vector2(dir_to_player, 0)
 				update_facing_direction()
 		else:
