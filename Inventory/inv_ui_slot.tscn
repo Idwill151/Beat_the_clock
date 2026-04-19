@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://blblcmop7yn7m"]
+
+[ext_resource type="Texture2D" uid="uid://chrsixxeigdsx" path="res://Art/inventory-slot.png" id="1_kd8ld"]
+
+[sub_resource type="GDScript" id="GDScript_s06lr"]
+script/source = "extends Panel
+
+@onready var item_visual: Sprite2D= $CenterContainer/Panel/item_display
+@onready var amount_text: Label = $CenterContainer/Panel/Label
+func update(slot:InvSlot):
+	if !slot.item:
+		item_visual.visible = false
+		amount_text.visible = false
+	else:
+		item_visual.visible = true
+		item_visual.texture = slot.item.texture
+		if slot.amount > 1:
+			amount_text.visible = true
+		amount_text.text =str(slot.amount)
+"
+
+[node name="in_UI_slot" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(16, 16)
+offset_right = 16.0
+offset_bottom = 16.0
+script = SubResource("GDScript_s06lr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_kd8ld")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel"]
+
+[node name="Label" type="Label" parent="CenterContainer/Panel"]
+custom_minimum_size = Vector2(20, 23)
+layout_mode = 0
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 17.0
+offset_bottom = 21.0
+scale = Vector2(0.5, 0.5)
+text = "99"
+horizontal_alignment = 2

@@ -1,4 +1,8 @@
 extends CharacterBody2D
+
+@export var inv: Inv
+
+
 @onready var body_animation: AnimatedSprite2D = $body_animation
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
@@ -211,3 +215,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		else:
 			print("Direct hit taken 10 damage")
 			take_damage(10)
+			
+func collect(item):
+	inv.insert(item)

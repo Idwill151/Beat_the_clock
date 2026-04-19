@@ -1,4 +1,8 @@
+ HEAD
 [gd_scene load_steps=10 format=4 uid="uid://4fjxph2h57rw"]
+=======
+[gd_scene load_steps=12 format=4 uid="uid://4fjxph2h57rw"]
+ healthbar
 
 [ext_resource type="Texture2D" uid="uid://c3sxtdaihskxn" path="res://level1/sprites/Background_2.png" id="1_5xbjy"]
 [ext_resource type="Script" uid="uid://bwjh2qc38mtl7" path="res://level1/sprites/level_1.gd" id="1_n30ak"]
@@ -7,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="5_naonr"]
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="6_naonr"]
 [ext_resource type="PackedScene" uid="uid://bd8cwp1w1medm" path="res://Enemy/Scene/enemy.tscn" id="8_n30ak"]
+[ext_resource type="PackedScene" uid="uid://1rb5oq60f0gm" path="res://pick_up.tscn" id="9_cvvwu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_15mv3"]
 texture = ExtResource("3_fcfvj")
@@ -411,7 +416,14 @@ destination = "res://level1/stoplight_Puzzel/Scences/pocket_demension.tscn"
 
 [node name="Enemy" parent="." node_paths=PackedStringArray("player") instance=ExtResource("8_n30ak")]
 position = Vector2(2175, 512)
+HEAD
 player = NodePath("")
 
 [node name="spawnPoint" type="Node2D" parent="."]
 position = Vector2(1984, 490)
+
+player = NodePath("../Player")
+
+[node name="KeyPickUp" parent="." instance=ExtResource("9_cvvwu")]
+position = Vector2(1820, 493)
+healthbar

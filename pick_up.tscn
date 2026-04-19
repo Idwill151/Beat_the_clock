@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://1rb5oq60f0gm"]
+
+[ext_resource type="Script" uid="uid://co5rye6vdur85" path="res://pick_up.gd" id="1_2bc0b"]
+[ext_resource type="Texture2D" uid="uid://cigjhn1rfbh3t" path="res://Art/Key 1 - BRONZE -.png" id="1_fmha2"]
+[ext_resource type="Resource" uid="uid://bwyxqfqa3qyt4" path="res://Inventory/resource_item/key.tres" id="2_qax2p"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2bc0b"]
+radius = 6.0
+
+[node name="KeyPickUp" type="StaticBody2D"]
+position = Vector2(1, 1)
+script = ExtResource("1_2bc0b")
+item = ExtResource("2_qax2p")
+
+[node name="KeySprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_fmha2")
+
+[node name="KeyArea" type="Area2D" parent="."]
+
+[node name="KeyCollision" type="CollisionShape2D" parent="KeyArea"]
+shape = SubResource("CapsuleShape2D_2bc0b")
+
+[connection signal="body_entered" from="KeyArea" to="KeyArea" method="_on_body_entered"]
+[connection signal="body_entered" from="KeyArea" to="." method="_on_key_area_body_entered"]
