@@ -66,7 +66,7 @@ func look_for_player():
 	if current_state != States.ATTACK and current_state != States.STAGGER:
 		if ray_cast.is_colliding():
 			var collider = ray_cast.get_collider()
-			print("raycast collider", collider.name)
+			
 			if collider == player:
 				chase_player()
 			elif current_state == States.CHASE:
