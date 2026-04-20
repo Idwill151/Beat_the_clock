@@ -1,13 +1,20 @@
 extends CharacterBody2D
+
+@export var inv: Inv
+
+
 @onready var body_animation: AnimatedSprite2D = $body_animation
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
 @onready var sword: Sprite2D = $sword
-
+#Health bar
+@onready var health_bar = $Healthbar
 @onready var parry_shape = $PlayerParrybox/ParryShape
 @onready var sword_hitbox = $sword/SwordHitbox/SwordShape
 
+@export var health: int = 100
 @export var max_health: int = 100
+@export var min_health: int = 0
 @export var right_hand_item: Item
 var current_health: int = max_health
 
@@ -16,9 +23,6 @@ var current_health: int = max_health
 var is_parrying: bool = false
 var is_blocking: bool = false
 
-
-var spawn_position: Vector2
-var fall_threshold: float = 700.0
 var time : float = 0
 var can_move = true
 const SPEED = 300.0
@@ -28,17 +32,37 @@ var direction = 14
 var cur_right_animattion = "blank"
 var has_sheild = false
 
-func _ready() -> void:
-	spawn_position = global_position
+func _ready():
+
+	health_bar.max_value = max_health
+
+	health_bar.value = current_health
+	#Turn off the parry hitbox
+	parry_shape.disabled = true
+	
 func _physics_process(delta: float) -> void:
-	if global_position.y > fall_threshold:
-		respawn()
-		return
 	if not can_move:
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
+	#Only when having the shield the parry will work
+	if Input.is_action_just_pressed("parry") and !is_parrying and has_sheild:
+		parry()
+	#hold the button to block
+	if Input.is_action_just_pressed("parry") and has_sheild:
+		is_blocking =  true
+	else:
+		is_blocking = false
+			
+	# Add the gravity.
+	#if velocity.x > 1 or velocity.x < -1:
+		#body_animation.animation = "run"
+		#left_arm_animation.animation = "sword_run"
+		#right_arm_animation.animation = cur_right_animattion
+	#else:
+		#body_animation.animation = "idle"
+		#left_arm_animation.animation = "sword_run" 
+		#right_arm_animation.animation = "blank"
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -58,11 +82,11 @@ func _physics_process(delta: float) -> void:
 		attack()
 	#Input logic for parrying
 	# Tap the button to trigger the parry window
-	if Input.is_action_just_pressed("parry") and !is_parrying:
+	if has_sheild and Input.is_action_just_pressed("parry") and !is_parrying:
 		parry()
 		
 	# Hold the button to block 
-	if Input.is_action_pressed("parry"):
+	if Input.is_action_pressed("parry") and has_sheild:
 		is_blocking = true
 	else:
 		is_blocking = false
@@ -97,21 +121,7 @@ func _physics_process(delta: float) -> void:
 		update_weapon_position()
 
 	move_and_slide()
-func respawn():
-	global_position = spawn_position
-	
-	velocity = Vector2.ZERO
-	
-	current_health = max_health
-	is_attacking =false
-	is_parrying = false
-	is_blocking = false
-	
-	sword.visible = false
-	sword_hitbox.disabled = true
-	print("Respawning")
-	
-	
+
 func update_weapon_position():
 	sword.position.x = 12 * direction   # move left/right
 	sword.scale.x = direction           # flip sprite
@@ -171,6 +181,7 @@ func take_damage(amount:int) -> void:
 	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
+	health_bar.value = current_health
 	print("Player health: ", current_health)
 	if current_health <= 0:
 		die()
@@ -183,15 +194,27 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 		print("SUCCESSFUL PARRY!")
 		
 		# Find the Enemy root node 
-		var enemy = area.owner
+		var enemy = area.get_parent()
 		
-		if enemy.has_method("stagger"):
-			enemy.stagger()
+		if enemy and enemy.has_method("stagger"):
+			enemy.stagger(has_sheild)
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	
 	# Check if the thing touching our body is an enemy attack
 	if area.is_in_group("enemy_attacks"):
-		var damage_taken = 10
-		take_damage(damage_taken)
+		#check if the player is blocking
+		if is_blocking:
+			print("Attack blocked! Stagger enemy")
+		var enemy = area.get_parent()
+		
+		if enemy and enemy.has_method("stagger"):
+			enemy.stagger(has_sheild)
+			take_damage(5)
+		else:
+			print("Direct hit taken 10 damage")
+			take_damage(10)
+			
+func collect(item):
+	inv.insert(item)

@@ -9,18 +9,22 @@ extends CharacterBody2D
 @export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
 @export var attack_damage: int = 10 
+@export var drop: PackedScene = preload("res://pick_up.tscn")
+
 var can_attack: bool = true
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ray_cast: RayCast2D = $AnimatedSprite2D/RayCast2D
 @onready var timer = $Timer 
 @onready var hurtbox = $Hurtbox
-
+@onready var health_bar = $Healthbar
 # Weapon hitbox setup
 @onready var weapon_hitbox = $WeaponHitbox
 @onready var weapon_shape = $WeaponHitbox/WeaponShape
 
 var health: int = 100
+var max_health: int = 100
+var min_health: int = 0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 
@@ -40,9 +44,10 @@ func _ready() -> void:
 	left_bounds = self.position + Vector2(-125, 0)
 	right_bounds = self.position + Vector2(125, 0)
 	update_facing_direction()
-	
+	health_bar.max_value = max_health
+	health_bar.value = health
 	weapon_hitbox.monitoring = false
-	#weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
+	weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 
 func _physics_process(delta: float) -> void:
 	handle_gravity(delta)
@@ -53,15 +58,17 @@ func _physics_process(delta: float) -> void:
 		return
 		
 	change_direction() 
+	look_for_player()
 	check_attack_range()
 	handle_movement(delta)
 	update_animation()
-	look_for_player()
+	
 
 func look_for_player():
 	if current_state != States.ATTACK and current_state != States.STAGGER:
 		if ray_cast.is_colliding():
 			var collider = ray_cast.get_collider()
+			
 			if collider == player:
 				chase_player()
 			elif current_state == States.CHASE:
@@ -85,7 +92,7 @@ func check_attack_range() -> void:
 			return
 			
 		var distance_to_player = global_position.distance_to(player.global_position)
-		
+		print("distance to player", distance_to_player,"state: ", current_state)
 		if distance_to_player <= attack_range:
 			if can_attack and current_state != States.ATTACK:
 				perform_attack()
@@ -101,16 +108,18 @@ func perform_attack() -> void:
 	await get_tree().create_timer(0.3).timeout 
 	
 	if current_state == States.STAGGER:
+		can_attack = true
 		return
 		
-	
+	weapon_hitbox.monitoring = true
 	weapon_shape.disabled = false
 	
-
+	#Activate hit window
 	await get_tree().create_timer(0.3).timeout
 	
 	
 	weapon_shape.disabled = true 
+	weapon_hitbox.monitoring = false
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
@@ -118,26 +127,37 @@ func perform_attack() -> void:
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
 	
-	await get_tree().create_timer(0.2).timeout 
-	weapon_hitbox.monitoring = false 
+	#await get_tree().create_timer(0.2).timeout 
+	#weapon_hitbox.monitoring = false 
 	
-	await get_tree().create_timer(0.2).timeout 
+	#await get_tree().create_timer(0.2).timeout 
 	
-	if current_state == States.ATTACK:
-		current_state = States.CHASE
+	#if current_state == States.ATTACK:
+		#current_state = States.CHASE
 		
-	await get_tree().create_timer(attack_cooldown).timeout
-	can_attack = true
+	#await get_tree().create_timer(attack_cooldown).timeout
+	#can_attack = true
 
-#func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
-#	if body == player and body.has_method("take_damage"):
-#		body.take_damage(attack_damage)
+func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
+	if body == player and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
 
-func stagger() -> void:
-	print("Enemy got parried and is staggered!")
-	current_state = States.STAGGER
-	weapon_hitbox.monitoring = false 
+func stagger(has_sheild: bool) -> void:
+	#Check if getting parried by the shield
+	if not has_sheild:
+		print("Hit by something else, no stagger")
+		return	
+	else:
+		print("Enemy got parried and is staggered!")
+		current_state = States.STAGGER
+		weapon_hitbox.monitoring = false 
 	
+	#Take damage when blocked by shield
+		take_damage(25)
+	
+	if health <= 0:
+		return
+		
 	sprite.modulate = Color(1, 0.3, 0.3) 
 	
 	var knockback_dir = -sign(player.global_position.x - global_position.x)
@@ -191,7 +211,7 @@ func change_direction()-> void:
 	elif current_state == States.CHASE or current_state == States.ATTACK:
 		if is_instance_valid(player):
 			var dir_to_player = sign(player.global_position.x - global_position.x)
-			if dir_to_player == 0:
+			if dir_to_player != 0:
 				direction = Vector2(dir_to_player, 0)
 				update_facing_direction()
 		else:
@@ -218,9 +238,9 @@ func _on_timer_timeout() -> void:
 func take_damage(amount:int) -> void:
 	health -= amount
 	print("Enemy took damage! Health: ", health)
-	
+	health_bar.value = health
 	if health <= 0:
-		queue_free()
+		die()
 func parry() -> void:
 	current_state = States.PARRY
 	sprite.play("parry") 
@@ -240,9 +260,15 @@ func _on_parry_window_closed() -> void:
 #Triggered when a weapon hits the main body
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_attacks"):
-		take_damage(20)
+		take_damage(7)
 
 
 func _on_parrybox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_attacks"):
 		parry()
+func die():
+	if drop:
+		var drop_instance = drop.instantiate()
+		drop_instance.global_position = global_position
+		get_tree().current_scene.add_child(drop_instance)
+	queue_free()

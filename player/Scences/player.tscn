@@ -1,13 +1,16 @@
-[gd_scene load_steps=44 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=47 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
+[ext_resource type="Resource" uid="uid://c5arcxrpg7k7l" path="res://Inventory/player_inv.tres" id="2_kkcsl"]
 [ext_resource type="Texture2D" uid="uid://dmoi2aqbehs88" path="res://player/Sprites/Idle-Sheet.png" id="2_yfn50"]
 [ext_resource type="Texture2D" uid="uid://bha1tds0tda6l" path="res://player/Sprites/Run-Sheet.png" id="3_26jep"]
 [ext_resource type="Texture2D" uid="uid://hqvucspa17q8" path="res://player/Sprites/sword_run.png" id="4_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://2rfdl5s2ldoo" path="res://player/Sprites/left_hand.png" id="5_26jep"]
 [ext_resource type="Texture2D" uid="uid://bkk34apfrk3by" path="res://player/Sprites/sheild.png" id="7_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://ohn7r1fuy676" path="res://player/Sprites/sword.png" id="8_n0f5m"]
+[ext_resource type="PackedScene" uid="uid://b8erjtlihrw5i" path="res://Healthbar/healthbar.tscn" id="9_7q5sw"]
+[ext_resource type="PackedScene" uid="uid://32ucmc0geqbm" path="res://Inventory/inv_ui.tscn" id="11_81m3u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0f5m"]
 atlas = ExtResource("1_5xvqy")
@@ -311,8 +314,9 @@ radius = 8.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kkcsl"]
 size = Vector2(12.000001, 25.333334)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_yfn50")
+inv = ExtResource("2_kkcsl")
 
 [node name="body_animation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -351,7 +355,7 @@ position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_gi5tg")
 debug_color = Color(0.8425129, 0.23532963, 0.74668676, 0.41960785)
 
-[node name="PlayerParrybox" type="Area2D" parent="."]
+[node name="PlayerParrybox" type="Area2D" parent="." groups=["player_attacks"]]
 collision_layer = 0
 collision_mask = 9
 
@@ -362,19 +366,35 @@ disabled = true
 
 [node name="sword" type="Sprite2D" parent="."]
 visible = false
+light_mask = 6
+visibility_layer = 6
 texture_filter = 1
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("8_n0f5m")
 flip_h = true
 
 [node name="SwordHitbox" type="Area2D" parent="sword" groups=["player_attacks"]]
-collision_layer = 4
-collision_mask = 0
+collision_layer = 6
+collision_mask = 6
 
 [node name="SwordShape" type="CollisionShape2D" parent="sword/SwordHitbox"]
 position = Vector2(-0.6666665, -2.0000005)
 shape = SubResource("RectangleShape2D_kkcsl")
 debug_color = Color(0.627451, 0.5294118, 0.03137255, 0.8117647)
+
+[node name="Healthbar" parent="." instance=ExtResource("9_7q5sw")]
+z_index = 10
+offset_left = -27.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = -16.0
+value = 60.0
+
+[node name="Inv_UI" parent="." instance=ExtResource("11_81m3u")]
+offset_left = -40.0
+offset_top = -91.0
+offset_right = 42.0
+offset_bottom = -31.0
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_entered" from="PlayerParrybox" to="." method="_on_player_parrybox_area_entered"]
