@@ -1,6 +1,6 @@
- 
-[gd_scene load_steps=12 format=4 uid="uid://4fjxph2h57rw"]
 
+[gd_scene load_steps=12 format=4 uid="uid://4fjxph2h57rw"]
+fb0120e7b89b04682f237530b900ff9dac5163d1
 
 [ext_resource type="Texture2D" uid="uid://c3sxtdaihskxn" path="res://level1/sprites/Background_2.png" id="1_5xbjy"]
 [ext_resource type="Script" uid="uid://bwjh2qc38mtl7" path="res://level1/sprites/level_1.gd" id="1_n30ak"]
@@ -420,8 +420,9 @@ player = NodePath("")
 [node name="spawnPoint" type="Node2D" parent="."]
 position = Vector2(1984, 490)
 
-player = NodePath("../Player")
 
 [node name="KeyPickUp" parent="." instance=ExtResource("9_cvvwu")]
 position = Vector2(1820, 493)
 
+
+fb0120e7b89b04682f237530b900ff9dac5163d1
