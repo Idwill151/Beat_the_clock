@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=54 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -7,10 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://bha1tds0tda6l" path="res://player/Sprites/Run-Sheet.png" id="3_26jep"]
 [ext_resource type="Texture2D" uid="uid://hqvucspa17q8" path="res://player/Sprites/sword_run.png" id="4_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://2rfdl5s2ldoo" path="res://player/Sprites/left_hand.png" id="5_26jep"]
+[ext_resource type="Texture2D" uid="uid://cb6xa3ulu6uj6" path="res://player/Sprites/ax_run.png" id="5_kkcsl"]
 [ext_resource type="Texture2D" uid="uid://bkk34apfrk3by" path="res://player/Sprites/sheild.png" id="7_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://ohn7r1fuy676" path="res://player/Sprites/sword.png" id="8_n0f5m"]
 [ext_resource type="PackedScene" uid="uid://b8erjtlihrw5i" path="res://Healthbar/healthbar.tscn" id="9_7q5sw"]
 [ext_resource type="PackedScene" uid="uid://32ucmc0geqbm" path="res://Inventory/inv_ui.tscn" id="11_81m3u"]
+[ext_resource type="Texture2D" uid="uid://buri6iuygs3qd" path="res://player/Sprites/axe.png" id="10_81m3u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0f5m"]
 atlas = ExtResource("1_5xvqy")
@@ -142,6 +144,30 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkcsl"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(0, 29, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81m3u"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(64, 29, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bot01"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(128, 29, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyt8l"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(192, 29, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srijc"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(256, 29, 64, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqh02"]
+atlas = ExtResource("5_kkcsl")
+region = Rect2(320, 29, 64, 35)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_w2okk"]
 atlas = ExtResource("4_f0j0c")
 region = Rect2(0, 27, 64, 32)
@@ -168,6 +194,29 @@ region = Rect2(320, 27, 64, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jw7e8"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkcsl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81m3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bot01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyt8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srijc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqh02")
+}],
+"loop": true,
+"name": &"axe_run",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("5_26jep")
@@ -314,7 +363,10 @@ radius = 8.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kkcsl"]
 size = Vector2(12.000001, 25.333334)
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot01"]
+size = Vector2(16, 10)
+
+[node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_yfn50")
 inv = ExtResource("2_kkcsl")
 
@@ -329,8 +381,9 @@ frame_progress = 0.011825597
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_jw7e8")
-animation = &"sword_run"
+animation = &"axe_run"
 autoplay = "no_weapon"
+frame_progress = 0.23054667
 
 [node name="right_arm_animation" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -381,6 +434,18 @@ collision_mask = 6
 position = Vector2(-0.6666665, -2.0000005)
 shape = SubResource("RectangleShape2D_kkcsl")
 debug_color = Color(0.627451, 0.5294118, 0.03137255, 0.8117647)
+
+[node name="axe" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("10_81m3u")
+
+[node name="axe_box" type="Area2D" parent="axe" groups=["player_attacks"]]
+collision_layer = 6
+collision_mask = 6
+
+[node name="axe_shape" type="CollisionShape2D" parent="axe/axe_box"]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_bot01")
 
 [node name="Healthbar" parent="." instance=ExtResource("9_7q5sw")]
 z_index = 10

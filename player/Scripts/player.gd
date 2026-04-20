@@ -6,12 +6,18 @@ extends CharacterBody2D
 @onready var body_animation: AnimatedSprite2D = $body_animation
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
 @onready var right_arm_animation: AnimatedSprite2D = $right_arm_animation
+#weapon stuff
 @onready var sword: Sprite2D = $sword
+@onready var axe: Sprite2D = $axe
+@onready var parry_shape = $PlayerParrybox/ParryShape
+@onready var sword_shape = $sword/SwordHitbox/SwordShape
+@onready var axe_shape: CollisionShape2D = $axe/axe_box/axe_shape
+
+@onready var cur_weapon = sword
+@onready var cur_weapon_shape = sword_shape
+@onready var cur_left_arm_animation = "sword_run"
 #Health bar
 @onready var health_bar = $Healthbar
-@onready var parry_shape = $PlayerParrybox/ParryShape
-@onready var sword_hitbox = $sword/SwordHitbox/SwordShape
-
 @export var health: int = 100
 @export var max_health: int = 100
 @export var min_health: int = 0
@@ -28,12 +34,12 @@ var can_move = true
 const SPEED = 300.0
 const JUMP_VELOCITY = -450.0
 var is_attacking = false
-var direction = 14
+var direction = 1
 var cur_right_animattion = "blank"
 var has_sheild = false
 
 func _ready():
-
+	change_weapon("axe")
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health
@@ -53,17 +59,6 @@ func _physics_process(delta: float) -> void:
 		is_blocking =  true
 	else:
 		is_blocking = false
-			
-	# Add the gravity.
-	#if velocity.x > 1 or velocity.x < -1:
-		#body_animation.animation = "run"
-		#left_arm_animation.animation = "sword_run"
-		#right_arm_animation.animation = cur_right_animattion
-	#else:
-		#body_animation.animation = "idle"
-		#left_arm_animation.animation = "sword_run" 
-		#right_arm_animation.animation = "blank"
-	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -72,8 +67,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
-	direction = Input.get_axis("left", "right")
-	if direction:
+
+	var temp_dir  = Input.get_axis("left", "right")
+	if temp_dir:
+		direction = temp_dir
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -92,10 +89,10 @@ func _physics_process(delta: float) -> void:
 		is_blocking = false
 	if velocity.x != 0:
 		body_animation.animation = "run"
-		left_arm_animation.animation = "sword_run"
+		left_arm_animation.animation = cur_left_arm_animation
 	else:
 		body_animation.animation = "idle"
-		left_arm_animation.animation = "sword_run"
+		left_arm_animation.animation = cur_left_arm_animation
 		
 	# Right Arm (Shield / Parry)
 	if is_parrying:
@@ -109,7 +106,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			right_arm_animation.animation = "blank"
 			
-	if direction == 1.0:
+	if direction == 1:
 		body_animation.flip_h = false
 		left_arm_animation.flip_h = false
 		right_arm_animation.flip_h = false
@@ -123,33 +120,34 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func update_weapon_position():
-	sword.position.x = 12 * direction   # move left/right
-	sword.scale.x = direction           # flip sprite
+	cur_weapon.position.x = 12 * direction   # move left/right
+	cur_weapon.scale.x = direction           # flip sprite
 	
 func attack():
 	if is_attacking:
 		return
 	
 	is_attacking = true
-	sword.visible = true
+	cur_weapon.visible = true
 	left_arm_animation.visible = false
 	
-	
-	sword_hitbox.disabled = false
+	print(cur_weapon.name)
+	print(cur_weapon_shape.name)
+	cur_weapon_shape.disabled = false
 	
 	var start_angle = deg_to_rad(-90) if direction == 1 else deg_to_rad(90)
 	var end_angle = deg_to_rad(90) if direction == 1 else deg_to_rad(-90)
-	sword.rotation = start_angle
+	cur_weapon.rotation = start_angle
 
 	var tween = create_tween()
-	tween.tween_property(sword, "rotation", end_angle, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(cur_weapon, "rotation", end_angle, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
 
 	
-	sword_hitbox.disabled = true
+	cur_weapon_shape.disabled = true
 	
-	sword.visible = false
+	cur_weapon.visible = false
 	is_attacking = false
 	left_arm_animation.visible = true
 	
@@ -215,6 +213,20 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		else:
 			print("Direct hit taken 10 damage")
 			take_damage(10)
+<<<<<<< HEAD
 			
 func collect(item):
 	inv.insert(item)
+=======
+
+func change_weapon(weapon:String):
+	if weapon == "axe" or weapon == "ax":
+		cur_weapon = axe
+		cur_weapon_shape = axe_shape
+		cur_left_arm_animation = "axe_run"
+		
+	else: 
+		cur_weapon = sword
+		cur_weapon_shape = sword_shape
+		cur_left_arm_animation = "sword_run"
+>>>>>>> axe_start
