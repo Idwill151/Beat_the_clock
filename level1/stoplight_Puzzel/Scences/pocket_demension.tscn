@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=4 uid="uid://c0rocy0ejvi7g"]
 
 [ext_resource type="Script" uid="uid://dq4xpl23jh2jb" path="res://level1/stoplight_Puzzel/scripts/pocket_demension.gd" id="1_cwfdh"]
-[ext_resource type="Texture2D" uid="uid://de8i3b2xb1beu" path="res://level1/stoplight_Puzzel/sprites/Tilesetv3.png" id="2_cwfdh"]
+[ext_resource type="Texture2D" uid="uid://de8i3b2xb1beu" path="res://level_items/sprites/Tilesetv3.png" id="2_cwfdh"]
 [ext_resource type="PackedScene" uid="uid://33t1u386nhr4" path="res://level1/stoplight_Puzzel/Scences/button.tscn" id="2_ew5gt"]
 [ext_resource type="Texture2D" uid="uid://yw402eaeedpo" path="res://level1/stoplight_Puzzel/sprites/button/blue_button.png" id="4_sx5fa"]
 [ext_resource type="Texture2D" uid="uid://dumw668bkoaof" path="res://level1/stoplight_Puzzel/sprites/button/black_button_down.png" id="5_3ry46"]
