@@ -213,11 +213,9 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 		else:
 			print("Direct hit taken 10 damage")
 			take_damage(10)
-<<<<<<< HEAD
 			
 func collect(item):
 	inv.insert(item)
-=======
 
 func change_weapon(weapon:String):
 	if weapon == "axe" or weapon == "ax":
@@ -229,4 +227,3 @@ func change_weapon(weapon:String):
 		cur_weapon = sword
 		cur_weapon_shape = sword_shape
 		cur_left_arm_animation = "sword_run"
->>>>>>> axe_start
