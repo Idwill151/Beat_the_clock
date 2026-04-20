@@ -355,7 +355,7 @@ position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_gi5tg")
 debug_color = Color(0.8425129, 0.23532963, 0.74668676, 0.41960785)
 
-[node name="PlayerParrybox" type="Area2D" parent="."]
+[node name="PlayerParrybox" type="Area2D" parent="." groups=["player_attacks"]]
 collision_layer = 0
 collision_mask = 9
 
