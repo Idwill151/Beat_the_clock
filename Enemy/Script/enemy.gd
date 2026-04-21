@@ -85,8 +85,9 @@ func stop_chase()-> void:
 		timer.start()
 
 func check_attack_range() -> void:
+	perform_attack()
 	if current_state == States.CHASE or current_state == States.ATTACK:
-	
+		
 		if not is_instance_valid(player):
 			current_state = States.WANDER
 			return
@@ -117,14 +118,9 @@ func perform_attack() -> void:
 	#Activate hit window
 	await get_tree().create_timer(0.3).timeout
 	
-	
-	weapon_shape.disabled = true 
-	weapon_hitbox.monitoring = false
-	
-	if current_state == States.ATTACK:
-		current_state = States.CHASE
+
 		
-	await get_tree().create_timer(attack_cooldown).timeout
+	#await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
 	
 	#await get_tree().create_timer(0.2).timeout 
