@@ -126,7 +126,7 @@ func respawn_ball()-> void:
 	ball.angular_velocity = 0.0
 	ball.global_position = ball_spawn_position
 	
-	var ball_mesh = ball.get_node("MeshInstance2D")
+	var ball_mesh = ball.get_node("Sprite2D")
 	if ball_mesh:
 		ball_mesh.modulate = Color(1,1,1)
 func _on_goal_body_entered(body: Node2D) -> void:
@@ -140,13 +140,13 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		ball.linear_velocity = Vector2.ZERO
 		
 		#  Change the ball's color to green to show they won!
-		#var ball_mesh = ball.get_node("MeshInstance2D") 
-		#if ball_mesh:
-			#ball_mesh.modulate = Color(0, 1, 0)
+		var ball_mesh = ball.get_node("Sprite2D") 
+		if ball_mesh:
+			ball_mesh.modulate = Color(0, 1, 0)
 		
-		#  Transition back to the main game after 2 seconds
-		await get_tree().create_timer(2.0).timeout
-		get_tree().change_scene_to_file("res://main/main.tscn")
+		#  Transition back to the main game after 3 seconds
+		#await get_tree().create_timer(3.0).timeout
+		#get_tree().change_scene_to_file("res://main/main.tscn")
 func _handle_keyboard_input(delta: float) -> void:
 	if ball_launched:
 		return
