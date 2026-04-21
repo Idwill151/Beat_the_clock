@@ -706,6 +706,7 @@ position = Vector2(44, 273)
 shape = SubResource("CircleShape2D_13c41")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ball"]
+visible = false
 position = Vector2(46, 273)
 scale = Vector2(0.059375007, 0.055874996)
 texture = ExtResource("2_13c41")
