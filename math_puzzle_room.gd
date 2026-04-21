@@ -3,17 +3,22 @@ extends Node2D
 
 @onready var ball = $Ball
 
-@onready var angle_slider = $UI/AngleSlider
-@onready var speed_slider = $UI/SpeedSlider
-@onready var launch_button = $UI/LaunchButton
+@onready var main_slider = $UI/MainSlider
+@onready var mode_label = $UI/ModeLabel
 @onready var parabola_curve = $UI/ParabolaCurve
 @onready var equation_label = $UI/EquationLabel
+@export var spawn_x: float = -300
+@export var spawn_y: float = -100
+var ball_spawn_position: Vector2
 # Angle and speed of the ball
 var launch_angle: float = 45.0
 var launch_speed: float = 600.0
 
+# Angle Modes
+var current_mode: int = 0
+
 # Where the ball starts when we drop it
-var ball_spawn_position: Vector2 = Vector2(-300, -100)
+
 # Ball respawn variables
 var ball_launched: bool = false
 var check_timer: float = 0.0
@@ -21,6 +26,34 @@ var check_delay: float = 2.0
 
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity") * 1.0
+
+func _process(delta: float) -> void:
+	
+	_handle_keyboard_input(delta)
+	
+	if not ball_launched:
+		return
+	check_timer += delta
+	if check_timer < check_delay:
+		return
+	if ball.linear_velocity.length() < 10.0:
+		print("Missed")
+		respawn_ball()
+	if ball.global_position.y > 1500:
+		print("Fell off")
+		respawn_ball()
+		
+func _ready() -> void:
+	Global.in_combat_zone = false
+	# Setting the single slider mode
+	_set_slider_mode(0)
+	
+	ball_spawn_position = Vector2(spawn_x, spawn_y)
+	ball.freeze = true 
+	
+	# Draw the first predictive trajectory curve
+	draw_trajectory()
+		
 func update_equation_display() -> void:
 	var angle_rad = deg_to_rad(launch_angle)
 	var v_x = launch_speed *cos(angle_rad)
@@ -53,28 +86,14 @@ func draw_parabola_curve() -> void:
 		points.append(Vector2(x_pixel,y))
 		parabola_curve.points = points 
 		update_equation_display()
-func _ready() -> void:
-	# 1. Connect the UI signals so they run code when changed
-	angle_slider.value_changed.connect(_on_angle_changed)
-	speed_slider.value_changed.connect(_on_speed_changed)
-	
-	# 2. Grab initial slider values
-	launch_angle = angle_slider.value
-	launch_speed = speed_slider.value
-	
-	# 3. Freeze the ball initially
-	ball.global_position = ball_spawn_position
-	ball.freeze = true 
-	
-	# 4. Draw the first predictive trajectory curve
-	draw_trajectory()
+
 
 func draw_trajectory() -> void:
 	var points = PackedVector2Array()
 	
 	var angle_rad = deg_to_rad(launch_angle)
 	
-	# Calculate how much speed goes RIGHT (X) and how much goes UP (Y)
+	
 	var v_x = launch_speed * cos(angle_rad)
 	var v_y = -launch_speed * sin(angle_rad) 
 	
@@ -86,7 +105,7 @@ func draw_trajectory() -> void:
 		var t = i * time_step
 		var point_x = ball_spawn_position.x + (v_x * t)
 		
-		# THE  EQUATION: y = y0 + Vyt + 0.5 * g * t^2
+		# The equation: y = y0 + Vyt + 0.5 * g * t^2
 		var point_y = ball_spawn_position.y + (v_y * t) + (0.5 * gravity * t * t)
 		
 		points.append(Vector2(point_x, point_y))
@@ -98,47 +117,6 @@ func draw_trajectory() -> void:
 	# Update visual line 
 	draw_parabola_curve()
 
-func _on_angle_changed(value: float) -> void:
-	launch_angle = value
-	draw_trajectory()
-	
-
-func _on_speed_changed(value: float) -> void:
-	launch_speed = value
-	draw_trajectory()
-
-func _on_launch_button_pressed() -> void:
-	print("Ball Launched!")
-	ball_launched = true
-	check_timer = 0.0
-	# Reset the ball to the start
-	ball.freeze = true 
-	ball.linear_velocity = Vector2.ZERO 
-	ball.angular_velocity = 0.0
-	ball.global_position = ball_spawn_position
-	
-	# Calculate final launch forces
-	var angle_rad = deg_to_rad(launch_angle)
-	var v_x = launch_speed * cos(angle_rad)
-	var v_y = -launch_speed * sin(angle_rad)
-	
-	# Unfreeze 
-	ball.freeze = false
-	ball.sleeping = false
-	# This applies the mathematical force to the physical Godot ball
-	ball.linear_velocity = Vector2(v_x, v_y)
-func _process(delta: float) -> void:
-	if not ball_launched:
-		return
-	check_timer += delta
-	if check_timer < check_delay:
-		return
-	if ball.linear_velocity.length() < 10.0:
-		print("Missed")
-		respawn_ball()
-	if ball.global_position.y > 700:
-		print("Fell off")
-		respawn_ball()
 func respawn_ball()-> void:
 	ball_launched = false
 	check_timer = 0.0
@@ -157,15 +135,79 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		ball_launched = false
 		print("SUCCESS! The player solved the math puzzle!")
 		
-		# 1. Stop the ball so it doesn't keep falling
+		# Stop the ball so it doesn't keep falling
 		ball.freeze = true
 		ball.linear_velocity = Vector2.ZERO
 		
-		# 2. Change the ball's color to green to show they won!
-		var ball_mesh = ball.get_node("MeshInstance2D") 
-		if ball_mesh:
-			ball_mesh.modulate = Color(0, 1, 0)
+		#  Change the ball's color to green to show they won!
+		#var ball_mesh = ball.get_node("MeshInstance2D") 
+		#if ball_mesh:
+			#ball_mesh.modulate = Color(0, 1, 0)
 		
-		# 3. Transition back to the main game after 2 seconds
+		#  Transition back to the main game after 2 seconds
 		await get_tree().create_timer(2.0).timeout
 		get_tree().change_scene_to_file("res://main/main.tscn")
+func _handle_keyboard_input(delta: float) -> void:
+	if ball_launched:
+		return
+	
+	var adjustment_speed = 0.0
+	
+	if Input.is_action_pressed("puzzle_right"):
+		adjustment_speed = 50.0 if current_mode == 0 else 300.0
+	elif Input.is_action_pressed("puzzle_left"):
+		adjustment_speed = -50.0 if current_mode == 0 else -300.0
+	
+	if adjustment_speed != 0.0:
+		main_slider.value += adjustment_speed * delta
+		
+		if current_mode == 0:
+			launch_angle =main_slider.value
+		else:
+			launch_speed = main_slider.value
+		
+		draw_trajectory()
+		
+	if Input.is_action_just_pressed("puzzle_launch"):
+		launch_ball()
+		
+	
+func _set_slider_mode(mode:int) -> void:
+	current_mode = mode
+	if mode == 0:
+		main_slider.min_value = 0.0
+		main_slider.max_value = 90.0
+		main_slider.value = launch_angle
+		if mode_label: mode_label.text = "Push E to Launch the ball! , and . for changin trajectory fo the ball"
+	else:
+		main_slider.min_value = 100.0
+		main_slider.max_value = 1500.0
+		main_slider.value = launch_speed
+		if mode_label: mode_label.text = "Editing: Speed (Push block to switch)"
+
+func launch_ball() -> void:
+	print("Ball Launched!")
+	ball_launched = true
+	check_timer = 0.0
+	
+	ball.freeze = true 
+	ball.linear_velocity = Vector2.ZERO 
+	ball.angular_velocity = 0.0
+	ball.global_position = ball_spawn_position
+	
+	var angle_rad = deg_to_rad(launch_angle)
+	var v_x = launch_speed * cos(angle_rad)
+	var v_y = -launch_speed * sin(angle_rad)
+	
+	ball.freeze = false
+	ball.sleeping = false
+	ball.linear_velocity = Vector2(v_x, v_y)
+
+func _on_pressure_plate_body_entered(body: Node2D) -> void:
+	if body.name == "PushBlock":
+		_set_slider_mode(1)
+
+
+func _on_pressure_plate_body_exited(body: Node2D) -> void:
+	if body.name == "PushBlock":
+		_set_slider_mode(0)

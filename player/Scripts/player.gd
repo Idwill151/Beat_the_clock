@@ -33,7 +33,8 @@ var cur_right_animattion = "blank"
 var has_sheild = false
 
 func _ready():
-
+	# When in puzzle rooms no need for health bar to be visible
+	health_bar.visible = Global.in_combat_zone
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health
@@ -218,3 +219,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			
 func collect(item):
 	inv.insert(item)
+
+
+	
