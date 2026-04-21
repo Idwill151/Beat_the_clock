@@ -92,7 +92,7 @@ func check_attack_range() -> void:
 			return
 			
 		var distance_to_player = global_position.distance_to(player.global_position)
-		print("distance to player", distance_to_player,"state: ", current_state)
+		#print("distance to player", distance_to_player,"state: ", current_state)
 		if distance_to_player <= attack_range:
 			if can_attack and current_state != States.ATTACK:
 				perform_attack()
@@ -145,10 +145,10 @@ func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
 func stagger(has_sheild: bool) -> void:
 	#Check if getting parried by the shield
 	if not has_sheild:
-		print("Hit by something else, no stagger")
+		#print("Hit by something else, no stagger")
 		return	
 	else:
-		print("Enemy got parried and is staggered!")
+		#print("Enemy got parried and is staggered!")
 		current_state = States.STAGGER
 		weapon_hitbox.monitoring = false 
 	
@@ -237,7 +237,7 @@ func _on_timer_timeout() -> void:
 
 func take_damage(amount:int) -> void:
 	health -= amount
-	print("Enemy took damage! Health: ", health)
+	#print("Enemy took damage! Health: ", health)
 	health_bar.value = health
 	if health <= 0:
 		die()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=56 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://bkk34apfrk3by" path="res://player/Sprites/sheild.png" id="7_f0j0c"]
 [ext_resource type="Texture2D" uid="uid://ohn7r1fuy676" path="res://player/Sprites/sword.png" id="8_n0f5m"]
 [ext_resource type="PackedScene" uid="uid://b8erjtlihrw5i" path="res://Healthbar/healthbar.tscn" id="9_7q5sw"]
-[ext_resource type="PackedScene" uid="uid://32ucmc0geqbm" path="res://Inventory/inv_ui.tscn" id="11_81m3u"]
 [ext_resource type="Texture2D" uid="uid://buri6iuygs3qd" path="res://player/Sprites/axe.png" id="10_81m3u"]
+[ext_resource type="PackedScene" uid="uid://32ucmc0geqbm" path="res://Inventory/inv_ui.tscn" id="11_81m3u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0f5m"]
 atlas = ExtResource("1_5xvqy")
@@ -429,6 +429,7 @@ flip_h = true
 [node name="SwordHitbox" type="Area2D" parent="sword" groups=["player_attacks"]]
 collision_layer = 6
 collision_mask = 6
+monitorable = false
 
 [node name="SwordShape" type="CollisionShape2D" parent="sword/SwordHitbox"]
 position = Vector2(-0.6666665, -2.0000005)
@@ -442,6 +443,7 @@ texture = ExtResource("10_81m3u")
 [node name="axe_box" type="Area2D" parent="axe" groups=["player_attacks"]]
 collision_layer = 6
 collision_mask = 6
+monitorable = false
 
 [node name="axe_shape" type="CollisionShape2D" parent="axe/axe_box"]
 position = Vector2(0, -9)
