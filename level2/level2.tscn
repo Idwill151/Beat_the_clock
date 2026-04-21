@@ -1054,9 +1054,6 @@ shape = SubResource("RectangleShape2D_og7a2")
 [node name="TalkNpc" parent="." instance=ExtResource("3_886yr")]
 position = Vector2(1732, 853)
 
-[node name="Player" parent="." instance=ExtResource("5_1o5ts")]
-position = Vector2(1746, 619)
-
 [node name="MovingPlatforms" type="Node2D" parent="."]
 
 [node name="MovingPlatform" parent="MovingPlatforms" instance=ExtResource("4_idj1q")]
@@ -1086,10 +1083,12 @@ duration = 3
 [node name="MovingPlatform6" parent="MovingPlatforms" instance=ExtResource("4_idj1q")]
 position = Vector2(461, 371)
 offset = Vector2(0, -300)
+duration = 2
 
 [node name="MovingPlatform7" parent="MovingPlatforms" instance=ExtResource("4_idj1q")]
 position = Vector2(362, 83)
-offset = Vector2(-200, 0)
+offset = Vector2(-225, 0)
+duration = 2
 
 [node name="MovingPlatform8" parent="MovingPlatforms" instance=ExtResource("4_idj1q")]
 position = Vector2(1581, 1057)
@@ -1108,5 +1107,8 @@ destination = "res://level2/block_change/scences/block_change_dim.tscn"
 
 [node name="Door4" parent="." instance=ExtResource("6_886yr")]
 position = Vector2(1171, 53)
+
+[node name="Player" parent="." instance=ExtResource("5_1o5ts")]
+position = Vector2(666, 971)
 
 [connection signal="area_entered" from="Scenery/breakable_tree/breakable_area" to="." method="_on_breakable_area_area_entered"]
