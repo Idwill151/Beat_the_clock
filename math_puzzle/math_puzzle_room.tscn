@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://dkrl4k7xa45kj"]
 
-[ext_resource type="Script" uid="uid://c5jaybsy3ymju" path="res://math_puzzle_room.gd" id="1_ip00c"]
-[ext_resource type="Texture2D" uid="uid://c3u6a6q36g8ld" path="res://10167856.png" id="2_13c41"]
+[ext_resource type="Script" uid="uid://c5jaybsy3ymju" path="res://math_puzzle/math_puzzle_room.gd" id="1_ip00c"]
+[ext_resource type="Texture2D" uid="uid://c3u6a6q36g8ld" path="res://math_puzzle/10167856.png" id="2_13c41"]
 [ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="3_fueso"]
 [ext_resource type="Texture2D" uid="uid://4noxiodf0ljh" path="res://player/Sprites/Floors_Tiles.png" id="4_xcalx"]
 [ext_resource type="Texture2D" uid="uid://ctfs01jniyhj" path="res://player/Sprites/Assets.png" id="5_0vtqo"]

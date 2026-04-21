@@ -9,7 +9,7 @@ extends CharacterBody2D
 @export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
 @export var attack_damage: int = 10 
-@export var drop: PackedScene = preload("res://pick_up.tscn")
+@export var drop: PackedScene = preload("res://pick_up/pick_up.tscn")
 
 var can_attack: bool = true
 

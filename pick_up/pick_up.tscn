@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://1rb5oq60f0gm"]
 
-[ext_resource type="Script" uid="uid://co5rye6vdur85" path="res://pick_up.gd" id="1_2bc0b"]
+[ext_resource type="Script" uid="uid://co5rye6vdur85" path="res://pick_up/pick_up.gd" id="1_2bc0b"]
 [ext_resource type="Texture2D" uid="uid://cigjhn1rfbh3t" path="res://Art/Key 1 - BRONZE -.png" id="1_fmha2"]
 [ext_resource type="Resource" uid="uid://bwyxqfqa3qyt4" path="res://Inventory/resource_item/key.tres" id="2_qax2p"]
 
