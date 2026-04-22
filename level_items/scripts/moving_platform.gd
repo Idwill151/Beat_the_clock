@@ -5,6 +5,7 @@ extends Node2D
 @export var offset = Vector2(550,0) #change
 @export var duration = 1
 
+
 var on_platform = false
 var moving = false
 var target_position := Vector2.ZERO
@@ -21,8 +22,8 @@ func _physics_process(delta):
 func start_tween():
 	var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_loops(1).set_parallel(false)
-	tween.tween_property($AnimatableBody2D, "position", offset,duration /2)
-	tween.tween_property($AnimatableBody2D, "position", Vector2.ZERO,duration/2)
+	tween.tween_property($AnimatableBody2D, "position", offset,duration /2.0)
+	tween.tween_property($AnimatableBody2D, "position", Vector2.ZERO,duration/2.0)
 	await tween.finished
 	moving = false
 	button.change_sprite(false)

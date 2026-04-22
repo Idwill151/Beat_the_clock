@@ -11,10 +11,15 @@ extends CharacterBody2D
 @onready var axe: Sprite2D = $axe
 @onready var parry_shape = $PlayerParrybox/ParryShape
 @onready var sword_shape = $sword/SwordHitbox/SwordShape
+@onready var axe_box: Area2D = $axe/axe_box
+@onready var sword_hitbox: Area2D = $sword/SwordHitbox
+
 @onready var axe_shape: CollisionShape2D = $axe/axe_box/axe_shape
 
 @onready var cur_weapon = sword
+@onready var cur_box = axe_box
 @onready var cur_weapon_shape = sword_shape
+
 @onready var cur_left_arm_animation = "sword_run"
 #Health bar
 @onready var health_bar = $Healthbar
@@ -45,6 +50,7 @@ func _ready():
 	health_bar.value = current_health
 	#Turn off the parry hitbox
 	parry_shape.disabled = true
+	
 	
 func _physics_process(delta: float) -> void:
 	if not can_move:
@@ -128,11 +134,10 @@ func attack():
 		return
 	
 	is_attacking = true
+	cur_box.monitorable = true
 	cur_weapon.visible = true
 	left_arm_animation.visible = false
 	
-	print(cur_weapon.name)
-	print(cur_weapon_shape.name)
 	cur_weapon_shape.disabled = false
 	
 	var start_angle = deg_to_rad(-90) if direction == 1 else deg_to_rad(90)
@@ -148,6 +153,7 @@ func attack():
 	cur_weapon_shape.disabled = true
 	
 	cur_weapon.visible = false
+	cur_box.monitorable = false
 	is_attacking = false
 	left_arm_animation.visible = true
 	
@@ -221,9 +227,11 @@ func change_weapon(weapon:String):
 	if weapon == "axe" or weapon == "ax":
 		cur_weapon = axe
 		cur_weapon_shape = axe_shape
+		cur_box = axe_box
 		cur_left_arm_animation = "axe_run"
 		
 	else: 
 		cur_weapon = sword
 		cur_weapon_shape = sword_shape
+		cur_box = sword_hitbox
 		cur_left_arm_animation = "sword_run"
