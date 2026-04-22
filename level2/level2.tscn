@@ -1,11 +1,10 @@
-[gd_scene load_steps=14 format=4 uid="uid://bi4dh277cmw50"]
+[gd_scene load_steps=13 format=4 uid="uid://bi4dh277cmw50"]
 
 [ext_resource type="Script" uid="uid://ctwkenq3q23m0" path="res://level2/level_2.gd" id="1_idj1q"]
 [ext_resource type="Texture2D" uid="uid://b4x3vtbeeutmt" path="res://level_items/sprites/Background.png" id="1_o24e8"]
 [ext_resource type="Texture2D" uid="uid://bw3h65hohkaci" path="res://level_items/sprites/Tiles.png" id="2_1o5ts"]
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="3_886yr"]
 [ext_resource type="PackedScene" uid="uid://b25sg5vyawhn6" path="res://level_items/scences/moving_platform.tscn" id="4_idj1q"]
-[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="5_1o5ts"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="6_886yr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_og7a2"]
@@ -1095,20 +1094,25 @@ position = Vector2(1581, 1057)
 offset = Vector2(0, -1000)
 duration = 2
 
-[node name="Door" parent="." instance=ExtResource("6_886yr")]
-position = Vector2(66, 62)
+[node name="Doors" type="Node2D" parent="."]
+position = Vector2(461, 371)
 
-[node name="Door2" parent="." instance=ExtResource("6_886yr")]
-position = Vector2(1871, 346)
-
-[node name="Door3" parent="." instance=ExtResource("6_886yr")]
-position = Vector2(2343, 1053)
+[node name="Door" parent="Doors" instance=ExtResource("6_886yr")]
+position = Vector2(-395, -309)
 destination = "res://level2/block_change/scences/block_change_dim.tscn"
 
-[node name="Door4" parent="." instance=ExtResource("6_886yr")]
-position = Vector2(1171, 53)
+[node name="Door2" parent="Doors" instance=ExtResource("6_886yr")]
+position = Vector2(1410, -25)
+destination = "res://level2/math_puzzle/math_puzzle_room.tscn"
 
-[node name="Player" parent="." instance=ExtResource("5_1o5ts")]
-position = Vector2(666, 971)
+[node name="Door3" parent="Doors" instance=ExtResource("6_886yr")]
+position = Vector2(1882, 682)
+destination = "res://level2/block_change/scences/block_change_dim.tscn"
+
+[node name="Door4" parent="Doors" instance=ExtResource("6_886yr")]
+position = Vector2(710, -318)
+
+[node name="spawnPoint" type="Node2D" parent="."]
+position = Vector2(1175, 52)
 
 [connection signal="area_entered" from="Scenery/breakable_tree/breakable_area" to="." method="_on_breakable_area_area_entered"]

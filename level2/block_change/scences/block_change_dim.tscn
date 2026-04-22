@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://de8i3b2xb1beu" path="res://level_items/sprites/Tilesetv3.png" id="1_0edvh"]
 [ext_resource type="Script" uid="uid://q3mnjw62y8kg" path="res://level2/block_change/Scripts/block_change_dim.gd" id="1_uje32"]
-[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="2_uje32"]
 [ext_resource type="PackedScene" uid="uid://bi7gbgcs814w6" path="res://level2/block_change/scences/pocket_platform.tscn" id="3_h1boh"]
 [ext_resource type="Texture2D" uid="uid://qvma75wm36uy" path="res://icon.svg" id="5_h1boh"]
+[ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="5_jl6h7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jl6h7"]
 texture = ExtResource("1_0edvh")
@@ -2143,9 +2143,6 @@ tile_set = SubResource("TileSet_54sv5")
 tile_map_data = PackedByteArray("AAA9AAUAAAAKAAgAAAA8AAUAAAAKAAgAAAA7AAUAAAAKAAgAAAA6AAUAAAAKAAgAAAA5AAUAAAAKAAgAAAA4AAUAAAAKAAgAAAA3AAUAAAAKAAgAAAA2AAUAAAAKAAgAAAA1AAUAAAAKAAgAAAA0AAUAAAAKAAgAAAAzAAUAAAAKAAgAAAAyAAUAAAAKAAgAAAAxAAUAAAAKAAgAAAAwAAUAAAAKAAgAAAAvAAUAAAAKAAgAAAAuAAUAAAAKAAgAAAAtAAUAAAAKAAgAAAAsAAUAAAAKAAgAAAArAAUAAAAKAAgAAAAqAAUAAAAKAAgAAAApAAUAAAAKAAgAAAAoAAUAAAAKAAgAAAAnAAUAAAAKAAgAAAAmAAUAAAAKAAgAAAAlAAUAAAAKAAgAAAAkAAUAAAAKAAgAAAAjAAUAAAAKAAgAAAAiAAUAAAAKAAgAAAAhAAUAAAAKAAgAAAAgAAUAAAAKAAgAAAAfAAUAAAAKAAgAAAAeAAUAAAAKAAgAAAAdAAUAAAAKAAgAAAAcAAUAAAAKAAgAAAAbAAUAAAAKAAgAAAAaAAUAAAAKAAgAAAAZAAUAAAAKAAgAAAAYAAUAAAAKAAgAAAAXAAUAAAAKAAgAAAAWAAUAAAAKAAgAAAAVAAUAAAAKAAgAAAAUAAUAAAAKAAgAAAATAAUAAAAKAAgAAAASAAUAAAAKAAgAAAARAAUAAAAKAAgAAAAQAAUAAAAKAAgAAAAPAAUAAAAKAAgAAAAOAAUAAAAKAAgAAAANAAUAAAAKAAgAAAAMAAUAAAAKAAgAAAALAAUAAAAKAAgAAAAKAAUAAAAKAAgAAAAJAAUAAAAKAAgAAAAIAAUAAAAKAAgAAAAHAAUAAAAKAAgAAAA=")
 tile_set = SubResource("TileSet_usvca")
 
-[node name="Player" parent="." instance=ExtResource("2_uje32")]
-position = Vector2(1020, 50)
-
 [node name="a_platforms" type="Node2D" parent="."]
 
 [node name="a1" parent="a_platforms" instance=ExtResource("3_h1boh")]
@@ -2217,5 +2214,12 @@ texture = ExtResource("5_h1boh")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="axe_part/Area2D"]
 position = Vector2(-3.4594727, 0)
 shape = SubResource("RectangleShape2D_54sv5")
+
+[node name="Door" parent="." instance=ExtResource("5_jl6h7")]
+position = Vector2(36, 304)
+destination = "res://level2/level2.tscn"
+
+[node name="spawnPoint" type="Node2D" parent="."]
+position = Vector2(39, 306)
 
 [connection signal="body_entered" from="axe_part/Area2D" to="." method="_on_area_2d_body_entered"]

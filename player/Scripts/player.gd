@@ -44,7 +44,6 @@ var cur_right_animattion = "blank"
 var has_sheild = false
 
 func _ready():
-	change_weapon("axe")
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health

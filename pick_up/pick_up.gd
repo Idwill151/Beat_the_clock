@@ -12,7 +12,8 @@ func player_collect():
 
 
 func _on_key_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
+
+	if body.name == "Player":
 		player = body
 		player_collect()
 		await get_tree().create_timer(0.1).timeout

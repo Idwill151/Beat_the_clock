@@ -1,5 +1,5 @@
 extends Node2D
-
+signal level_change
 
 @onready var ball = $Ball
 
@@ -29,6 +29,8 @@ var check_delay: float = 2.0
 
 var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity") * 1.0
 
+
+
 func _process(delta: float) -> void:
 	
 	_handle_keyboard_input(delta)
@@ -46,7 +48,9 @@ func _process(delta: float) -> void:
 		respawn_ball()
 		
 func _ready() -> void:
-	
+	var door = get_node("Door")
+	if door:
+		door.change_level.connect(leave_room)
 	# Setting the single slider mode
 	_set_slider_mode(0)
 	
@@ -225,3 +229,6 @@ func _on_pressure_plate_body_entered(body: Node2D) -> void:
 func _on_pressure_plate_body_exited(body: Node2D) -> void:
 	if body.name == "PushBlock":
 		_set_slider_mode(0)
+
+func leave_room(dest:String,old_pos: Vector2):
+	emit_signal("level_change",dest,old_pos)

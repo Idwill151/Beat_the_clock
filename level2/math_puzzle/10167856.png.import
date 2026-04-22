@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c3u6a6q36g8ld"
-path.s3tc="res://.godot/imported/10167856.png-f41f5ffaf73bfa7ee4e806c82a4e065a.s3tc.ctex"
+path.s3tc="res://.godot/imported/10167856.png-0fc0307edc198c9fc2579ae53c4e7663.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://math_puzzle/10167856.png"
-dest_files=["res://.godot/imported/10167856.png-f41f5ffaf73bfa7ee4e806c82a4e065a.s3tc.ctex"]
+source_file="res://level2/math_puzzle/10167856.png"
+dest_files=["res://.godot/imported/10167856.png-0fc0307edc198c9fc2579ae53c4e7663.s3tc.ctex"]
 
 [params]
 

@@ -1,16 +1,25 @@
 extends Node2D
 @onready var break_tree: Sprite2D = $Scenery/breakable_tree/break_tree
 @onready var breakable_tree_shape: CollisionShape2D = $Scenery/breakable_tree/breakable_tree_shape
-
+signal level_change
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_setup_level()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+func _setup_level():
+	var doors = $".".get_node_or_null("Doors")
+	if doors:
+		for door in doors.get_children():
+			door.change_level.connect(_change_level)
 
 func _on_breakable_area_area_entered(area: Area2D) -> void:
 	breakable_tree_shape.set_deferred("disabled", true)
 	break_tree.modulate = Color("5D6658")
+
+func _change_level(dest:String,old_pos: Vector2):
+	emit_signal("level_change",dest, old_pos)
