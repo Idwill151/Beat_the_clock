@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 		respawn_ball()
 		
 func _ready() -> void:
-	Global.in_combat_zone = false
+	
 	# Setting the single slider mode
 	_set_slider_mode(0)
 	
@@ -63,8 +63,11 @@ func update_equation_display() -> void:
 	var a_rounded = snappedf(a, 0.001)
 	var c_rounded = snappedf(c, 0.1)
 	
-	equation_label.text = "y = %.3fx² + %.1f" %[a_rounded, c_rounded]
-	
+	if c_rounded < 0:
+		equation_label.text = "y = %.3fx² - %.1f" % [a_rounded, abs(c_rounded)]
+	else:
+		equation_label.text = "y = %.3fx² + %.1f" % [a_rounded, c_rounded]
+		
 func draw_parabola_curve() -> void:
 	var points = PackedVector2Array()
 	var angle_rad = deg_to_rad(launch_angle)
@@ -178,13 +181,13 @@ func _set_slider_mode(mode:int) -> void:
 		main_slider.min_value = 0.0
 		main_slider.max_value = 90.0
 		main_slider.value = launch_angle
-		if mode_label: mode_label.text = "Push E to Launch the ball! , and . for changin trajectory fo the ball"
+		if mode_label: mode_label.text = ""
 	else:
 		main_slider.min_value = 100.0
 		main_slider.max_value = 1500.0
 		main_slider.value = launch_speed
-		if mode_label: mode_label.text = "Editing: Speed (Push block to switch)"
-
+		if mode_label: mode_label.text = ""
+		
 func launch_ball() -> void:
 	print("Ball Launched!")
 	ball_launched = true
