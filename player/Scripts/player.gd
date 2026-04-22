@@ -199,7 +199,7 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	
+	print(area.name)
 	# Check if the thing touching our body is an enemy attack
 	if area.is_in_group("enemy_attacks"):
 		#check if the player is blocking
