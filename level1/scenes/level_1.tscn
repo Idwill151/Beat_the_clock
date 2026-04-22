@@ -418,6 +418,3 @@ position = Vector2(1984, 490)
 
 [node name="KeyPickUp" parent="." instance=ExtResource("9_cvvwu")]
 position = Vector2(1820, 493)
-
-[node name="Mob" parent="." instance=ExtResource("9_4hpga")]
-position = Vector2(900, 495)
