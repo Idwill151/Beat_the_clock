@@ -10,6 +10,8 @@ extends Node2D
 @export var spawn_x: float = -300
 @export var spawn_y: float = -100
 var ball_spawn_position: Vector2
+#PickUp 
+@export var pickup_scene: PackedScene
 # Angle and speed of the ball
 var launch_angle: float = 45.0
 var launch_speed: float = 600.0
@@ -139,7 +141,7 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		print("SUCCESS! The player solved the math puzzle!")
 		
 		# Stop the ball so it doesn't keep falling
-		ball.freeze = true
+		#ball.freeze = true
 		ball.linear_velocity = Vector2.ZERO
 		
 		#  Change the ball's color to green to show they won!
@@ -147,6 +149,15 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		if ball_mesh:
 			ball_mesh.modulate = Color(0, 1, 0)
 		
+		# Pick up logic 
+		if pickup_scene:
+			print("pickup")
+			var pickup = pickup_scene.instantiate()
+			# Set the spawn position 
+			pickup.global_position = Vector2(ball.global_position.x -400, 455.0) 
+			
+			add_child(pickup)
+			
 		#  Transition back to the main game after 3 seconds
 		#await get_tree().create_timer(3.0).timeout
 		#get_tree().change_scene_to_file("res://main/main.tscn")

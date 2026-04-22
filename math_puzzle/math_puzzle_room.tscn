@@ -1,7 +1,8 @@
-[gd_scene load_steps=19 format=3 uid="uid://dkrl4k7xa45kj"]
+[gd_scene load_steps=18 format=3 uid="uid://dkrl4k7xa45kj"]
 
 [ext_resource type="Script" uid="uid://c5jaybsy3ymju" path="res://math_puzzle/math_puzzle_room.gd" id="1_ip00c"]
 [ext_resource type="Texture2D" uid="uid://c3u6a6q36g8ld" path="res://math_puzzle/10167856.png" id="2_13c41"]
+[ext_resource type="PackedScene" uid="uid://cbeoweq6sbl4e" path="res://pick_up/axe_pickup.tscn" id="2_re5jp"]
 [ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="3_fueso"]
 [ext_resource type="Texture2D" uid="uid://4noxiodf0ljh" path="res://player/Sprites/Floors_Tiles.png" id="4_xcalx"]
 [ext_resource type="Texture2D" uid="uid://ctfs01jniyhj" path="res://player/Sprites/Assets.png" id="5_0vtqo"]
@@ -24,12 +25,6 @@ material = SubResource("StandardMaterial3D_fueso")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_13c41"]
 radius = 50.159744
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fueso"]
-size = Vector2(33, 31)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcalx"]
-size = Vector2(38, 7)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0vtqo"]
 texture = ExtResource("4_xcalx")
@@ -639,6 +634,7 @@ sources/1 = SubResource("TileSetAtlasSource_twl5c")
 
 [node name="MathPuzzleRoom" type="Node2D"]
 script = ExtResource("1_ip00c")
+pickup_scene = ExtResource("2_re5jp")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -262.0
@@ -689,6 +685,7 @@ offset_right = 342.0
 offset_bottom = 496.0
 
 [node name="ModeLabel" type="Label" parent="UI"]
+visible = false
 offset_left = 89.0
 offset_top = 478.0
 offset_right = 623.0
@@ -728,37 +725,6 @@ shape = SubResource("RectangleShape2D_13c41")
 [node name="Player" parent="." instance=ExtResource("3_fueso")]
 position = Vector2(68, 495)
 
-[node name="PushBlock" type="RigidBody2D" parent="."]
-visible = false
-collision_layer = 2
-lock_rotation = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PushBlock"]
-position = Vector2(146.5, 496.5)
-shape = SubResource("RectangleShape2D_fueso")
-
-[node name="ColorRect" type="ColorRect" parent="PushBlock"]
-offset_left = 133.0
-offset_top = 484.0
-offset_right = 161.0
-offset_bottom = 508.0
-
-[node name="PressurePlate" type="Area2D" parent="."]
-visible = false
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PressurePlate"]
-position = Vector2(218, 509.5)
-shape = SubResource("RectangleShape2D_xcalx")
-
-[node name="ColorRect" type="ColorRect" parent="PressurePlate"]
-offset_left = 200.0
-offset_top = 506.0
-offset_right = 236.0
-offset_bottom = 512.0
-color = Color(0.42352942, 1, 1, 1)
-
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_twl5c")
 format = 2
@@ -769,5 +735,3 @@ position = Vector2(271, 494)
 dialogue_resource = ExtResource("7_071s8")
 
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
-[connection signal="body_entered" from="PressurePlate" to="." method="_on_pressure_plate_body_entered"]
-[connection signal="body_exited" from="PressurePlate" to="." method="_on_pressure_plate_body_exited"]
