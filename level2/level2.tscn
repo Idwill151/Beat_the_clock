@@ -1113,6 +1113,6 @@ destination = "res://level2/block_change/scences/block_change_dim.tscn"
 position = Vector2(710, -318)
 
 [node name="spawnPoint" type="Node2D" parent="."]
-position = Vector2(1175, 52)
+position = Vector2(1167, 55)
 
 [connection signal="area_entered" from="Scenery/breakable_tree/breakable_area" to="." method="_on_breakable_area_area_entered"]

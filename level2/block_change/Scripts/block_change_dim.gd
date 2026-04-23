@@ -43,7 +43,6 @@ func switch_blocks():
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		$axe_part.queue_free()
 		$bridge.visible = true
 		$bridge.collision_enabled = true
 

@@ -12,7 +12,6 @@ func player_collect():
 
 
 func _on_key_area_body_entered(body: Node2D) -> void:
-
 	if body.name == "Player":
 		player = body
 		player_collect()

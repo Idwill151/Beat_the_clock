@@ -42,6 +42,8 @@ var is_attacking = false
 var direction = 1
 var cur_right_animattion = "blank"
 var has_sheild = false
+var has_axe_handle = false
+var has_axe_head = false
 
 func _ready():
 	health_bar.max_value = max_health
@@ -130,14 +132,16 @@ func update_weapon_position():
 	
 func attack():
 	if is_attacking:
-		return
+		return"monitorable"
 	
 	is_attacking = true
-	cur_box.monitorable = true
+	#cur_box.monitorable = true
+	#cur_weapon_shape.disabled = false
+	cur_box.set_deferred("monitorable",true)
+	cur_weapon_shape.set_deferred('disabled',false)
 	cur_weapon.visible = true
 	left_arm_animation.visible = false
 	
-	cur_weapon_shape.disabled = false
 	
 	var start_angle = deg_to_rad(-90) if direction == 1 else deg_to_rad(90)
 	var end_angle = deg_to_rad(90) if direction == 1 else deg_to_rad(-90)
@@ -149,10 +153,11 @@ func attack():
 	await tween.finished
 
 	
-	cur_weapon_shape.disabled = true
-	
+	#cur_weapon_shape.disabled = true
+	#cur_box.monitorable = falses
+	cur_box.set_deferred("monitorable",false)
+	cur_weapon_shape.set_deferred('disabled',true)
 	cur_weapon.visible = false
-	cur_box.monitorable = false
 	is_attacking = false
 	left_arm_animation.visible = true
 	
@@ -174,13 +179,13 @@ func obtain_sheild():
 
 func take_damage(amount:int) -> void:
 	if is_parrying:
-		print("Perfect parry! 0 damage taken.")
+		print_debug("Perfect parry! 0 damage taken.")
 		return
 	elif is_blocking:
-		print("Blocked! Damage taken")
+		print_debug("Blocked! Damage taken")
 		amount = int(amount * 0.5)
 	else:
-		print("Direct hit!")
+		print_debug("Direct hit!")
 	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
@@ -221,6 +226,12 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			
 func collect(item):
 	inv.insert(item)
+	if item.name == "handle":
+		has_axe_handle = true
+	if item.name == "axe_head":
+		has_axe_head = true
+	if has_axe_handle and has_axe_head:
+		change_weapon('axe')
 
 func change_weapon(weapon:String):
 	if weapon == "axe" or weapon == "ax":

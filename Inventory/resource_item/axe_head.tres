@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://h6xps5gradtf"]
+
+[ext_resource type="Script" uid="uid://dmhjbx44q5f5y" path="res://Inventory/inventory_item.gd" id="1_gh5k0"]
+[ext_resource type="Texture2D" uid="uid://6snlnvktfxy3" path="res://player/Sprites/axe_head.png" id="2_tp04v"]
+
+[resource]
+script = ExtResource("1_gh5k0")
+name = "axe_head"
+texture = ExtResource("2_tp04v")
