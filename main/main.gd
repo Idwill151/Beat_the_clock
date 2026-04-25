@@ -10,7 +10,7 @@ var position_dict = {}
 func _ready() -> void:
 	cur_level_root = get_node("level")
 	await load_level(cur_level_path)
-	$Timer.wait_time = 50
+	$Timer.wait_time = 120
 	$Timer.one_shot = true
 	$Player.z_index = 10
 	$Timer.start()
@@ -22,7 +22,7 @@ func _process(_delta: float) -> void:
 	$CanvasLayer/timerLabel.text = str(ceil($Timer.time_left))
 
 func _on_timer_timeout():
-	$Timer.wait_time = 50
+	$Timer.wait_time = 120
 	$Timer.one_shot = true
 	#Maybe clear dict is an artistic choice
 	position_dict.clear()

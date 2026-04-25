@@ -226,10 +226,10 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			
 func collect(item):
 	inv.insert(item)
-	if item.name == "handle":
-		has_axe_handle = true
-	if item.name == "axe_head":
-		has_axe_head = true
+	#if item.name == "handle":
+		#has_axe_handle = true
+	#if item.name == "axe_head":
+		#has_axe_head = true
 	if has_axe_handle and has_axe_head:
 		change_weapon('axe')
 
