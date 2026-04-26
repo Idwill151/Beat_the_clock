@@ -85,7 +85,7 @@ func stop_chase()-> void:
 		timer.start()
 
 func check_attack_range() -> void:
-	perform_attack()
+	
 	if current_state == States.CHASE or current_state == States.ATTACK:
 		
 		if not is_instance_valid(player):
@@ -156,9 +156,9 @@ func stagger(has_sheild: bool) -> void:
 		
 	sprite.modulate = Color(1, 0.3, 0.3) 
 	
-	var knockback_dir = -sign(player.global_position.x - global_position.x)
-	velocity.x = knockback_dir * 300 
-	velocity.y = -150 
+	#var knockback_dir = -sign(player.global_position.x - global_position.x)
+	#velocity.x = knockback_dir * 300 
+	#velocity.y = -150 
 	
 	var tween = create_tween()
 	tween.tween_property(sprite, "scale", Vector2(1.3, 0.7), 0.1)
