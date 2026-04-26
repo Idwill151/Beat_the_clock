@@ -85,20 +85,19 @@ func stop_chase()-> void:
 		timer.start()
 
 func check_attack_range() -> void:
+	# if the enemy is attacking do nothing. Attack animation has finish
+	if current_state == States.ATTACK:
+		return
 	
-	if current_state == States.CHASE or current_state == States.ATTACK:
-		
+	if current_state == States.ATTACK or States.CHASE:
 		if not is_instance_valid(player):
 			current_state = States.WANDER
 			return
 			
 		var distance_to_player = global_position.distance_to(player.global_position)
-		#print("distance to player", distance_to_player,"state: ", current_state)
+		print("distance to player", distance_to_player,"state: ", current_state)
 		if distance_to_player <= attack_range:
-			if can_attack and current_state != States.ATTACK:
-				perform_attack()
-		elif current_state == States.ATTACK:
-			current_state = States.CHASE
+			perform_attack()
 			
 func perform_attack() -> void:
 	can_attack = false
@@ -117,22 +116,16 @@ func perform_attack() -> void:
 	
 	#Activate hit window
 	await get_tree().create_timer(0.3).timeout
+	#Disable hitbox after attack finishes
+	weapon_hitbox.monitoring = false
+	weapon_shape.disabled = true
 	
-
+	
+	if current_state == States.ATTACK:
+		current_state = States.CHASE
 		
-	#await get_tree().create_timer(attack_cooldown).timeout
+	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
-	
-	#await get_tree().create_timer(0.2).timeout 
-	#weapon_hitbox.monitoring = false 
-	
-	#await get_tree().create_timer(0.2).timeout 
-	
-	#if current_state == States.ATTACK:
-		#current_state = States.CHASE
-		
-	#await get_tree().create_timer(attack_cooldown).timeout
-	#can_attack = true
 
 func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
 	if body == player and body.has_method("take_damage"):
