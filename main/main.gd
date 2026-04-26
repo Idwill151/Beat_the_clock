@@ -10,7 +10,7 @@ var level1_path = "res://level1/scenes/level_1.tscn"
 
 var position_dict = {}
 
-var time = 15
+var time = 180
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,7 +29,6 @@ func _process(_delta: float) -> void:
 	timer_label.text = str(remaining_time)
 	if remaining_time <= 10:
 		timer_label.modulate = Color.RED
-		#panel.modulate = Color(0.3, 0, 0, 0.8)# darker red panel
 
 func _on_timer_timeout():
 	timer_restart.emit()
