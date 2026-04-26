@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://couobkxbntl2a"
+path="res://.godot/imported/tree_help.dialogue-c69a8c56226949df13e6f265c52954a6.tres"
+
+[deps]
+
+source_file="res://level2/tree_help.dialogue"
+dest_files=["res://.godot/imported/tree_help.dialogue-c69a8c56226949df13e6f265c52954a6.tres"]
+
+[params]
+
+defaults=true

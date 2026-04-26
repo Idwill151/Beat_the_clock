@@ -18,8 +18,9 @@ func _setup_level():
 			door.change_level.connect(_change_level)
 
 func _on_breakable_area_area_entered(area: Area2D) -> void:
-	breakable_tree_shape.set_deferred("disabled", true)
-	break_tree.modulate = Color("5D6658")
+	if area.name == "axe_box":
+		breakable_tree_shape.set_deferred("disabled", true)
+		break_tree.modulate = Color("5D6658")
 
 func _change_level(dest:String,old_pos: Vector2):
 	emit_signal("level_change",dest, old_pos)
