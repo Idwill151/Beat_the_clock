@@ -1,10 +1,11 @@
-[gd_scene load_steps=13 format=4 uid="uid://bi4dh277cmw50"]
+[gd_scene load_steps=14 format=4 uid="uid://bi4dh277cmw50"]
 
 [ext_resource type="Script" uid="uid://ctwkenq3q23m0" path="res://level2/level_2.gd" id="1_idj1q"]
 [ext_resource type="Texture2D" uid="uid://b4x3vtbeeutmt" path="res://level_items/sprites/Background.png" id="1_o24e8"]
 [ext_resource type="Texture2D" uid="uid://bw3h65hohkaci" path="res://level_items/sprites/Tiles.png" id="2_1o5ts"]
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="3_886yr"]
 [ext_resource type="PackedScene" uid="uid://b25sg5vyawhn6" path="res://level_items/scences/moving_platform.tscn" id="4_idj1q"]
+[ext_resource type="Resource" uid="uid://couobkxbntl2a" path="res://level2/tree_help.dialogue" id="5_idj1q"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="6_886yr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_og7a2"]
@@ -1052,6 +1053,7 @@ shape = SubResource("RectangleShape2D_og7a2")
 
 [node name="TalkNpc" parent="." instance=ExtResource("3_886yr")]
 position = Vector2(1732, 853)
+dialogue_resource = ExtResource("5_idj1q")
 
 [node name="MovingPlatforms" type="Node2D" parent="."]
 
