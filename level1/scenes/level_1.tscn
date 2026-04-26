@@ -1,12 +1,13 @@
-
-[gd_scene load_steps=12 format=4 uid="uid://4fjxph2h57rw"]
+[gd_scene load_steps=14 format=4 uid="uid://4fjxph2h57rw"]
 
 [ext_resource type="Texture2D" uid="uid://c3sxtdaihskxn" path="res://level1/sprites/Background_2.png" id="1_5xbjy"]
 [ext_resource type="Script" uid="uid://bwjh2qc38mtl7" path="res://level1/sprites/level_1.gd" id="1_n30ak"]
 [ext_resource type="Texture2D" uid="uid://cs625dsa0yu6a" path="res://level1/sprites/Assets.png" id="3_fcfvj"]
 [ext_resource type="PackedScene" uid="uid://b25sg5vyawhn6" path="res://level_items/scences/moving_platform.tscn" id="5_gf014"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="5_naonr"]
+[ext_resource type="Resource" uid="uid://dca63lthwnf8c" path="res://level1/Dialouge/startMovingPlatform.dialogue" id="6_m1813"]
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="6_naonr"]
+[ext_resource type="Resource" uid="uid://dfdkwlynd2l1p" path="res://level1/Dialouge/getASheild.dialogue" id="7_kgljp"]
 [ext_resource type="PackedScene" uid="uid://bd8cwp1w1medm" path="res://Enemy/Sprites/Scene/enemy.tscn" id="8_n30ak"]
 [ext_resource type="PackedScene" uid="uid://buxvus2reqm70" path="res://Enemy/mob.tscn" id="9_4hpga"]
 [ext_resource type="PackedScene" uid="uid://1rb5oq60f0gm" path="res://pick_up/pick_up.tscn" id="9_cvvwu"]
@@ -400,9 +401,11 @@ duration = 2
 
 [node name="TalkNpc" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(86, 496)
+dialogue_resource = ExtResource("6_m1813")
 
 [node name="TalkNpc2" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(1918, 496)
+dialogue_resource = ExtResource("7_kgljp")
 
 [node name="Doors" type="Node2D" parent="."]
 
