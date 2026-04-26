@@ -10,11 +10,5 @@ var min_value_amount
 func _ready() -> void:
 	parent = get_parent()
 	max_value_amount = parent.max_health
-	min_value_amount = parent.min_health
+	min_value_amount = 0
 	
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-		

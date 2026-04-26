@@ -1,0 +1,17 @@
+Has been done:
+	Level 1 and Level 2 puzzle wise are just about complete
+	Level 1 enimes are acting strange in their damage portion
+	Level 1 exit door will require keys(but that isn't active rn) to allow for play testing, you can use
+		your imagination that once the neccessary keys are taken you can move on
+	Level 2:
+		The axe parts aren't "obtainable", but will be by playtesting on Thursday(need to change a export var)
+		Level 2 doesn't lead to the end room yet, but that is a quick thing, may be in there by thursday,
+			but isn't as important and can wait
+		Leading dialouge needs to be added to help players
+Bug list:
+	if a player is under a moving platform they get crushed and hard-locked
+	If the player doesn't use their weapon at all, it is as if it is alwasy active
+Nice to have:
+	some up arrows above 1 door may be nice for users
+	We also want to make the canvas item for the timer a bit more visible, this is playing around and hasn't 
+		been high enough pri to be done. 

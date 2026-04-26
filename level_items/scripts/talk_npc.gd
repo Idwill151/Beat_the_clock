@@ -5,7 +5,7 @@ var player: Node2D = null
 var in_conversation = false
 var first_time = true
 
-@export var dialogue : String
+@export var dialogue_resource: DialogueResource
 # Called when the node enters the scene tree for the first time.
 
 
@@ -19,7 +19,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _input(event) -> void:
 	if yappable and not in_conversation and event.is_action_pressed("talk"):
-		DialogueManager.show_dialogue_balloon(load(dialogue), "start",[self])
+		DialogueManager.show_dialogue_balloon(dialogue_resource, "start", [self])
 
 
 func _starting_convo(_resource: DialogueResource):

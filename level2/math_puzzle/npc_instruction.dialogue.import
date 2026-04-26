@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b4d5n64mks3hi"
+path="res://.godot/imported/npc_instruction.dialogue-5a2f51f0d60d3f4e581a4d39cdf38ff9.tres"
+
+[deps]
+
+source_file="res://level2/math_puzzle/npc_instruction.dialogue"
+dest_files=["res://.godot/imported/npc_instruction.dialogue-5a2f51f0d60d3f4e581a4d39cdf38ff9.tres"]
+
+[params]
+
+defaults=true
