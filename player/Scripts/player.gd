@@ -209,7 +209,7 @@ func die() -> void:
 	change_weapon("sword")
 	has_axe_handle = false
 	has_axe_head = false
-	health = 100
+	health = 0
 	player_died.emit()
 	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:

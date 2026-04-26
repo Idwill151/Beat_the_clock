@@ -8,7 +8,7 @@ extends CharacterBody2D
 # Attack Variables
 @export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
-@export var attack_damage: int = 10 
+@export var attack_damage: int = 30
 @export var drop: PackedScene = preload("res://pick_up/pick_up.tscn")
 
 var can_attack: bool = true
@@ -85,19 +85,23 @@ func stop_chase()-> void:
 		timer.start()
 
 func check_attack_range() -> void:
+	
+	perform_attack()
 	# if the enemy is attacking do nothing. Attack animation has finish
-	if current_state == States.ATTACK:
+	if current_state == States.ATTACK or current_state == States.STAGGER:
 		return
 	
-	if current_state == States.ATTACK or States.CHASE:
-		if not is_instance_valid(player):
-			current_state = States.WANDER
-			return
+	if current_state != States.CHASE:
+		return
+		
+	if not is_instance_valid(player):
+		current_state = States.WANDER
+		return
 			
-		var distance_to_player = global_position.distance_to(player.global_position)
-		print("distance to player", distance_to_player,"state: ", current_state)
-		if distance_to_player <= attack_range:
-			perform_attack()
+	var distance_to_player = global_position.distance_to(player.global_position)
+	print("distance to player", distance_to_player,"state: ", current_state)
+	if distance_to_player <= attack_range and can_attack:
+		perform_attack()
 			
 func perform_attack() -> void:
 	can_attack = false
@@ -126,7 +130,6 @@ func perform_attack() -> void:
 		
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
-
 func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
 	if body == player and body.has_method("take_damage"):
 		body.take_damage(attack_damage)

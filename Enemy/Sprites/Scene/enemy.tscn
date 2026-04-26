@@ -201,9 +201,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qiucw"]
 size = Vector2(10.535156, 26.671875)
 
-[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("player") groups=["enemy_attacks"]]
+[node name="Enemy" type="CharacterBody2D" groups=["enemy_attacks"]]
 script = ExtResource("1_tsr0a")
-player = NodePath("")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(1, -28)
@@ -235,7 +234,6 @@ debug_color = Color(0.89070225, 0.18861341, 0.6588267, 0.41960785)
 [node name="WeaponHitbox" type="Area2D" parent="." groups=["enemy_attacks"]]
 position = Vector2(1, -26)
 collision_layer = 8
-collision_mask = 0
 
 [node name="WeaponShape" type="CollisionShape2D" parent="WeaponHitbox"]
 position = Vector2(-14, 8)

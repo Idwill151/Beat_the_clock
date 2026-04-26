@@ -366,7 +366,7 @@ size = Vector2(12.000001, 25.333334)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bot01"]
 size = Vector2(16, 10)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player_attacks"]]
 script = ExtResource("1_yfn50")
 inv = ExtResource("2_kkcsl")
 
