@@ -1,8 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6gq1waeidccb"]
+[gd_scene load_steps=5 format=3 uid="uid://c6gq1waeidccb"]
 
-[ext_resource type="PackedScene" path="res://level1/scenes/level_1.tscn" id="1_53q0u"]
+[ext_resource type="PackedScene" uid="uid://4fjxph2h57rw" path="res://level1/scenes/level_1.tscn" id="1_53q0u"]
 [ext_resource type="Script" uid="uid://df8e0nlklbtjl" path="res://main/main.gd" id="1_pjrb6"]
 [ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="3_xwkvk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkvk"]
+bg_color = Color(0, 0.2, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 3
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_pjrb6")
@@ -14,9 +22,20 @@ position = Vector2(50, 50)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="timerLabel" type="Label" parent="CanvasLayer"]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_right = 61.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xwkvk")
+
+[node name="timerLabel" type="Label" parent="CanvasLayer/Panel"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 49.6
+offset_bottom = 29.599998
+scale = Vector2(1.25, 1.25)
+text = "180"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Player" parent="." instance=ExtResource("3_xwkvk")]
-position = Vector2(-5, 85)
+position = Vector2(75, 28)

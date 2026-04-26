@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var inv: Inv
-
+signal player_died
 
 @onready var body_animation: AnimatedSprite2D = $body_animation
 @onready var left_arm_animation: AnimatedSprite2D = $left_arm_animation
@@ -46,6 +46,9 @@ var has_axe_handle = false
 var has_axe_head = false
 
 func _ready():
+	cur_box.set_deferred("monitorable",false)
+	var main = get_parent()
+	main.timer_restart.connect(die)
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health
@@ -132,7 +135,7 @@ func update_weapon_position():
 	
 func attack():
 	if is_attacking:
-		return"monitorable"
+		return
 	
 	is_attacking = true
 	#cur_box.monitorable = true
@@ -172,11 +175,18 @@ func parry():
 	
 func _on_parry_window_closed():
 	is_parrying = false
+	
+	
 func obtain_sheild():
 	has_sheild = true
 	cur_right_animattion = "sheild"
 	parry_shape.disabled = true
 
+func _remove_sheild():
+	has_sheild = false
+	cur_right_animattion = "blank"
+	parry_shape.disabled = false
+	
 func take_damage(amount:int) -> void:
 	if is_parrying:
 		print_debug("Perfect parry! 0 damage taken.")
@@ -193,9 +203,15 @@ func take_damage(amount:int) -> void:
 	print("Player health: ", current_health)
 	if current_health <= 0:
 		die()
+		
 func die() -> void:
-	queue_free()
-
+	_remove_sheild()
+	change_weapon("sword")
+	has_axe_handle = false
+	has_axe_head = false
+	health = 100
+	player_died.emit()
+	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
 	# Check if the thing hitting our parry box is tagged as an enemy attack
 	if area.is_in_group("enemy_attacks"):
@@ -226,10 +242,10 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			
 func collect(item):
 	inv.insert(item)
-	#if item.name == "handle":
-		#has_axe_handle = true
-	#if item.name == "axe_head":
-		#has_axe_head = true
+	if item.name == "handle":
+		has_axe_handle = true
+	if item.name == "axe_head":
+		has_axe_head = true
 	if has_axe_handle and has_axe_head:
 		change_weapon('axe')
 
