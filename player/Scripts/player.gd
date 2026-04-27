@@ -48,7 +48,9 @@ var has_axe_head = false
 func _ready():
 	cur_box.set_deferred("monitorable",false)
 	var main = get_parent()
-	main.timer_restart.connect(die)
+	if main.has_signal("timer_restart"):
+		main.timer_restart.connect(die)
+	
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health

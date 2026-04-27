@@ -7,8 +7,7 @@ signal level_change
 @onready var mode_label = $UI/ModeLabel
 @onready var parabola_curve = $UI/ParabolaCurve
 @onready var equation_label = $UI/EquationLabel
-@export var spawn_x: float = -300
-@export var spawn_y: float = -100
+
 var ball_spawn_position: Vector2
 #PickUp 
 @export var pickup_scene: PackedScene
@@ -37,24 +36,35 @@ func _process(delta: float) -> void:
 	
 	if not ball_launched:
 		return
+		
+	if Input.is_key_pressed(KEY_R):
+		print("Manual Reset")
+		respawn_ball()
+		return
+		
 	check_timer += delta
 	if check_timer < check_delay:
 		return
-	if ball.linear_velocity.length() < 10.0:
-		print("Missed")
+	
+	if ball.linear_velocity.length() < 30.0:
+		print("Missed - Ball stopped moving")
 		respawn_ball()
-	if ball.global_position.y > 1500:
-		print("Fell off")
+		
+	
+	if ball.global_position.y > 500:
+		print("Fell off screen")
 		respawn_ball()
 		
 func _ready() -> void:
 	var door = get_node("Door")
 	if door:
 		door.change_level.connect(leave_room)
+		
 	# Setting the single slider mode
 	_set_slider_mode(0)
 	
-	ball_spawn_position = Vector2(spawn_x, spawn_y)
+	ball_spawn_position = ball.global_position
+	
 	ball.freeze = true 
 	
 	# Draw the first predictive trajectory curve
@@ -171,16 +181,18 @@ func _handle_keyboard_input(delta: float) -> void:
 	
 	var adjustment_speed = 0.0
 	
-	if Input.is_action_pressed("puzzle_right"):
+	if Input.is_key_pressed(KEY_PERIOD):
 		adjustment_speed = 50.0 if current_mode == 0 else 300.0
-	elif Input.is_action_pressed("puzzle_left"):
+	elif Input.is_key_pressed(KEY_COMMA):
 		adjustment_speed = -50.0 if current_mode == 0 else -300.0
 	
 	if adjustment_speed != 0.0:
 		main_slider.value += adjustment_speed * delta
 		
 		if current_mode == 0:
-			launch_angle =main_slider.value
+			# Clamp limits the angle between 0 (straight right) and 89 (straight up)
+			launch_angle = clamp(main_slider.value, 0.0, 90.0)
+			main_slider.value = launch_angle # Keeps the slider perfectly synced
 		else:
 			launch_speed = main_slider.value
 		
