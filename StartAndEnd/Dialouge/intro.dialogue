@@ -1,0 +1,43 @@
+~ start
+Wizzard: Adventurer[wait=1.25]
+Wizzard: Hero[wait=1.25]
+Wizzard: Soon to to be legend
+Wizzard: I have brought you here for one task and one task only. 
+Wizzard: It has come to my attention that we are in a great peril and very few are able to see how.[wait=0.5] It is such a terrible thing indeed
+Wizzard: It seems that me [wait=0.75], you[wait=0.75], and everyone else has entered some sort of time loop. No matter what happens we just keep repeating what we've done, and I belive that you are the one fated to stop it
+Wizzard: So I've brought you here, to this pocket dimension to explain everything to you.
+Wizzard: I know things feel a little differnt for you right now so I'll explain this all to you right here and now and no where else
+Wizzard: First, if you want to get around around you can use the `left` and `right` arrows or `a` and `d`. 
+Wizzard: If you see a door press `up` or `w` to enter it.
+Wizzard: I know it sounds weird, but I promise it'll make sense to those of the higher plane who are helping use out
+Wizzard: Next use the `x` key to swing your sword.
+Wizzard: You figure out the rest as you go[wait=1] I hope. 
+Wizzard: Even if you struggle, I've left dummies for you all around to help you on your quest. 
+Wizzard: They may look like naked humans, but I promise they aren't real, they are just what I am able to conjure right now given our cirumstance.
+Wizzard: Now as I was saying earlier[wait=0.75]. There is a time loop, I have granted you the ability to see how much time is left the second you got here.
+Wizzard: Look up and to the left[wait=0.5], the timer tells you how much time is left.[wait=0.5] Pretty neat isn't it. Its a nice shade of blue, I really like blue.
+Wizzard: Like the sky[wait=0.75] or the sea[wait=0.75], or... [wait=0.75]. I am rambling, anyways. 
+Wizzard: When that timer hits 0, you'll be brought back right to this moment. I was only able to capture your right before time when awry.
+Wizzard: The only way to stop all this magic is to destory the inverted hourglass and that taking time from us all. You must beat this clock. 
+Wizzard: or glass of the hour.
+Wizzard: Whatever you prefer to call it.
+Wizzard: Now, my magic is only so strong so I can't take you or me to his glass.
+Wizzard: Instead, you must past the Great Tree. You'll know it when you see it. There are some good trees,[wait=1] and there are some sizeable trees[wait=1], but none are quite as great as the Great Tree.
+Wizzard: I, unfortunetly, also can't take you to the woods of the Great Tree.[wait=0.5] However, I can take you you to the plain that leads you to the Great Tree.
+Wizzard: Don't we love a compromise.
+Wizzard: Within the plain, there is a door that should take you to the area of the Great Tree.
+Wizzard: Get to the Plain
+Wizzard: Traverse the Plain
+Wizzard: Unlock the gateway to the Great Tree
+Wizzard: Get to the Great Tree
+Wizzard: Get Past the Great Tree
+Wizzard: Destory the Hourglass
+Wizzard: And then all will be right
+Wizzard: They did make sense
+Wizzard: Or Do you want me to repeat that
+- Repeat 
+	=> start
+- No
+	Wizzard: Wonderful. To help save time, just hit the `T` button so I know you know what is happening and I'll send you on your way cause you'll probably be back here, and i will give my entire speech again. I'm a bit of yapper.
+	Wizzard: Good luck adventurer
+=> END

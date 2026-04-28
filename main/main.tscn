@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://c6gq1waeidccb"]
+[gd_scene load_steps=6 format=3 uid="uid://c6gq1waeidccb"]
 
-[ext_resource type="PackedScene" uid="uid://4fjxph2h57rw" path="res://level1/scenes/level_1.tscn" id="1_53q0u"]
 [ext_resource type="Script" uid="uid://df8e0nlklbtjl" path="res://main/main.gd" id="1_pjrb6"]
+[ext_resource type="Resource" uid="uid://tjy3dt4tal0l" path="res://main/win.dialogue" id="2_c651c"]
+[ext_resource type="PackedScene" uid="uid://cl8yhdrigwf2q" path="res://StartAndEnd/Scences/intro.tscn" id="2_xwkvk"]
 [ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="3_xwkvk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwkvk"]
@@ -14,9 +15,9 @@ shadow_size = 3
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_pjrb6")
+dialogue_resource = ExtResource("2_c651c")
 
-[node name="level" parent="." instance=ExtResource("1_53q0u")]
-position = Vector2(50, 50)
+[node name="level" parent="." instance=ExtResource("2_xwkvk")]
 
 [node name="Timer" type="Timer" parent="."]
 
