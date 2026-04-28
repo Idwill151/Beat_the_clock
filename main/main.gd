@@ -10,7 +10,7 @@ var level1_path = "res://StartAndEnd/Scences/intro.tscn"
 
 var position_dict = {}
 
-var time = 150
+var time = 20
 
 @export var dialogue_resource: DialogueResource
 

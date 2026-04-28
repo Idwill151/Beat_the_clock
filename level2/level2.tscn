@@ -1109,7 +1109,7 @@ destination = "res://level2/math_puzzle/math_puzzle_room.tscn"
 
 [node name="Door3" parent="Doors" instance=ExtResource("6_886yr")]
 position = Vector2(1882, 682)
-destination = "res://level2/block_change/scences/block_change_dim.tscn"
+destination = "res://StartAndEnd/Scences/outro.tscn"
 
 [node name="Door4" parent="Doors" instance=ExtResource("6_886yr")]
 position = Vector2(710, -318)

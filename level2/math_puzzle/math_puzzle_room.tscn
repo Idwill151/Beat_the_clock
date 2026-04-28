@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dkrl4k7xa45kj"]
+[gd_scene load_steps=20 format=3 uid="uid://dkrl4k7xa45kj"]
 
 [ext_resource type="Script" uid="uid://c5jaybsy3ymju" path="res://level2/math_puzzle/math_puzzle_room.gd" id="1_ip00c"]
 [ext_resource type="Texture2D" uid="uid://c3u6a6q36g8ld" path="res://level2/math_puzzle/10167856.png" id="2_13c41"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="6_dvgsn"]
 [ext_resource type="Resource" uid="uid://b4d5n64mks3hi" path="res://level2/math_puzzle/npc_instruction.dialogue" id="7_071s8"]
 [ext_resource type="PackedScene" uid="uid://bihp0rlw7h8kn" path="res://level_items/scences/door.tscn" id="8_804qv"]
-[ext_resource type="PackedScene" uid="uid://bpva2khp5moxf" path="res://player/Scences/player.tscn" id="9_mnskm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13c41"]
 size = Vector2(447, 47)
@@ -732,9 +731,6 @@ destination = "res://level2/level2.tscn"
 
 [node name="spawnPoint" type="Node2D" parent="."]
 position = Vector2(113, 499)
-
-[node name="Player" parent="." instance=ExtResource("9_mnskm")]
-position = Vector2(165, 495)
 
 [node name="wallLeft" type="StaticBody2D" parent="."]
 

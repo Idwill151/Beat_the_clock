@@ -1,5 +1,6 @@
 extends Node2D
 signal level_change
+signal timer_restart
 
 @onready var ball = $Ball
 
@@ -56,6 +57,8 @@ func _process(delta: float) -> void:
 		respawn_ball()
 		
 func _ready() -> void:
+	var main = get_parent()
+	main.timer_restart.connect(reset)
 	var door = get_node("Door")
 	if door:
 		door.change_level.connect(leave_room)
@@ -244,3 +247,6 @@ func _on_pressure_plate_body_exited(body: Node2D) -> void:
 
 func leave_room(dest:String,old_pos: Vector2):
 	emit_signal("level_change",dest,old_pos)
+
+func reset():
+	timer_restart.emit()
