@@ -53,7 +53,8 @@ func _ready():
 
 	health_bar.value = current_health
 	#Turn off the parry hitbox
-	parry_shape.disabled = true
+	parry_shape.set_deferred('disabled',true)
+	obtain_sheild()
 	
 	
 func _physics_process(delta: float) -> void:
@@ -166,12 +167,14 @@ func attack():
 	
 	
 func parry():
+	parry_shape.set_deferred('disabled', false)
 	is_parrying = true
 	right_arm_animation.play("parry")
 	#Creating a temporary timer for the parry window
 	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
+	parry_shape.set_deferred("disabled", false)
 	
 func _on_parry_window_closed():
 	is_parrying = false
@@ -180,12 +183,13 @@ func _on_parry_window_closed():
 func obtain_sheild():
 	has_sheild = true
 	cur_right_animattion = "sheild"
-	parry_shape.disabled = true
+	
+	#parry_shape.disabled = true
 
 func _remove_sheild():
 	has_sheild = false
 	cur_right_animattion = "blank"
-	parry_shape.disabled = false
+	
 	
 func take_damage(amount:int) -> void:
 	if is_parrying:
@@ -209,7 +213,8 @@ func reset():
 	change_weapon("sword")
 	has_axe_handle = false
 	has_axe_head = false
-	health = 100
+	current_health = max_health
+	health_bar.value = current_health
 	
 
 func die() -> void:

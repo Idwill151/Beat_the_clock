@@ -10,7 +10,7 @@ var level1_path = "res://StartAndEnd/Scences/intro.tscn"
 
 var position_dict = {}
 
-var time = 20
+var time = 60
 
 @export var dialogue_resource: DialogueResource
 
@@ -47,6 +47,8 @@ func reset():
 	load_level(level1_path)
 	timer_label.modulate = Color.WHITE
 	$Timer.start()
+	$Player.current_health = 100
+	$Player.health_bar.value = 100
 
 func _on_timer_timeout():
 	timer_restart.emit()
