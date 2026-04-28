@@ -95,7 +95,7 @@ func play_anim(anim_name: String):
 
 func take_damage(amount:int) -> void:
 	health -= amount
-	print("Enemy took damage! Health: ", health)
+	#print("Enemy took damage! Health: ", health)
 	$Healthbar.value = health
 	if health <= 0:
 		state = State.DIE

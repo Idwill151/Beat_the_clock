@@ -15,7 +15,6 @@ func _process(delta: float) -> void:
 
 func _on_hourglass_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_attacks"):
-		print_debug("hit")
 		if hourglass_hits_left > 0:
 			$breaking.play()
 			hourglass_hits_left -= 1

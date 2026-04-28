@@ -54,7 +54,7 @@ func _ready():
 	health_bar.value = current_health
 	#Turn off the parry hitbox
 	parry_shape.set_deferred('disabled',true)
-	obtain_sheild()
+
 	
 	
 func _physics_process(delta: float) -> void:
@@ -174,7 +174,7 @@ func parry():
 	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
-	parry_shape.set_deferred("disabled", false)
+	parry_shape.set_deferred("disabled", true)
 	
 func _on_parry_window_closed():
 	is_parrying = false
@@ -193,18 +193,19 @@ func _remove_sheild():
 	
 func take_damage(amount:int) -> void:
 	if is_parrying:
-		print_debug("Perfect parry! 0 damage taken.")
+		#print_debug("Perfect parry! 0 damage taken.")
 		return
 	elif is_blocking:
-		print_debug("Blocked! Damage taken")
+		#print_debug("Blocked! Damage taken")
 		amount = int(amount * 0.5)
 	else:
-		print_debug("Direct hit!")
+		#print_debug("Direct hit!")
+		pass
 	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
 	health_bar.value = current_health
-	print("Player health: ", current_health)
+	#print("Player health: ", current_health)
 	if current_health <= 0:
 		die()
 
@@ -232,7 +233,7 @@ func play_anim():
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
 	# Check if the thing hitting our parry box is tagged as an enemy attack
 	if area.is_in_group("enemy_attacks"):
-		print("SUCCESSFUL PARRY!")
+		#print("SUCCESSFUL PARRY!")
 		
 		# Find the Enemy root node 
 		var enemy = area.get_parent()
@@ -242,19 +243,20 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
-	print(area.name)
+	#print(area.name)
 	# Check if the thing touching our body is an enemy attack
 	if area.is_in_group("enemy_attacks"):
 		#check if the player is blocking
 		if is_blocking:
-			print("Attack blocked! Stagger enemy")
+			pass
+			#print("Attack blocked! Stagger enemy")
 		var enemy = area.get_parent()
 		
 		if enemy and enemy.has_method("stagger"):
 			enemy.stagger(has_sheild)
 			take_damage(5)
 		else:
-			print("Direct hit taken 10 damage")
+			#print("Direct hit taken 10 damage")
 			take_damage(10)
 			
 func collect(item):

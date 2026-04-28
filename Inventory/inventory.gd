@@ -16,5 +16,11 @@ func insert(item: InvItem):
 			emptySlots[0].item = item
 			emptySlots[0]. amount = 1
 	update.emit()
+
+func has(item_name: String):
+	for item in slots:
+		if item.amount > 0 and item.item.name == item_name:
+			return true
+	return false
 			
 	

@@ -10,7 +10,7 @@ var level1_path = "res://StartAndEnd/Scences/intro.tscn"
 
 var position_dict = {}
 
-var time = 60
+var time = 100
 
 @export var dialogue_resource: DialogueResource
 
@@ -41,9 +41,7 @@ func reset():
 	$Timer.one_shot = true
 	#Maybe clear dict is an artistic choice
 	position_dict.clear()
-	print("starting to await")
 	await $Player.play_anim()
-	print("Done awaiting")
 	load_level(level1_path)
 	timer_label.modulate = Color.WHITE
 	$Timer.start()

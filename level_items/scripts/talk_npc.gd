@@ -29,7 +29,7 @@ func _starting_convo(_resource: DialogueResource):
 	if _resource == dialogue_resource:
 		in_conversation = true
 		if player:
-			print_debug("Chnage is a coming")
+			#print_debug("Chnage is a coming")
 			player.can_move = false
 	
 func on_dialoge_end(_resource: DialogueResource):

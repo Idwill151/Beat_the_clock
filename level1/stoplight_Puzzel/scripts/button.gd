@@ -27,8 +27,6 @@ func change_sprite(button_pressed:bool) -> void:
 		sprite_2d.texture = regular_texture
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	print(area.name)
 	if (area.name == "SwordHitbox" or area.name == "axe_box") and not button_pressed_down:
-		print_debug("Toggle")
 		change_sprite(true)
 		emit_signal("pressed",color)

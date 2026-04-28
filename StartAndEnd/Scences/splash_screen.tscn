@@ -1450,8 +1450,8 @@ vertical_alignment = 2
 
 [node name="time_animation" type="AnimatedSprite2D" parent="."]
 visible = false
-position = Vector2(576, 322.5)
-scale = Vector2(2.2617188, 1.2675781)
+position = Vector2(944, 487)
+scale = Vector2(5.08789, 2.689453)
 sprite_frames = SubResource("SpriteFrames_n0wuu")
 frame = 159
 frame_progress = 1.0

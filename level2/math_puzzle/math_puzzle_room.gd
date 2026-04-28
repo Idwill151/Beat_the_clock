@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		return
 		
 	if Input.is_key_pressed(KEY_R):
-		print("Manual Reset")
+		#print("Manual Reset")
 		respawn_ball()
 		return
 		
@@ -48,12 +48,12 @@ func _process(delta: float) -> void:
 		return
 	
 	if ball.linear_velocity.length() < 30.0:
-		print("Missed - Ball stopped moving")
+		#print("Missed - Ball stopped moving")
 		respawn_ball()
 		
 	
 	if ball.global_position.y > 500:
-		print("Fell off screen")
+		#print("Fell off screen")
 		respawn_ball()
 		
 func _ready() -> void:
@@ -155,7 +155,7 @@ func _on_goal_body_entered(body: Node2D) -> void:
 	# Check if the object that entered the goal is our Ball
 	if body == ball:
 		ball_launched = false
-		print("SUCCESS! The player solved the math puzzle!")
+		#print("SUCCESS! The player solved the math puzzle!")
 		
 		# Stop the ball so it doesn't keep falling
 		#ball.freeze = true
@@ -168,12 +168,12 @@ func _on_goal_body_entered(body: Node2D) -> void:
 		
 		# Pick up logic 
 		if pickup_scene:
-			print("pickup")
+			#print("pickup")
 			var pickup = pickup_scene.instantiate()
 			# Set the spawn position 
 			pickup.global_position = Vector2(ball.global_position.x -400, 455.0) 
 			
-			add_child(pickup)
+			call_deferred("add_child",pickup)
 			
 		#  Transition back to the main game after 3 seconds
 		#await get_tree().create_timer(3.0).timeout
@@ -219,7 +219,7 @@ func _set_slider_mode(mode:int) -> void:
 		if mode_label: mode_label.text = ""
 		
 func launch_ball() -> void:
-	print("Ball Launched!")
+	#print("Ball Launched!")
 	ball_launched = true
 	check_timer = 0.0
 	
