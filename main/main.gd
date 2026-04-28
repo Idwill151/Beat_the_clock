@@ -65,7 +65,7 @@ func _setup_level(level_root:Node):
 	
 	var player = level_root.get_node_or_null("Player")
 	if player:
-		player.player_died.connect(_on_timer_timeout())
+		player.player_died.connect(_on_timer_timeout)
 	#var enimies = level_root.get_node_or_null("enimies")
 	#if enimies:
 		#for enemy in enimies.get_children():
