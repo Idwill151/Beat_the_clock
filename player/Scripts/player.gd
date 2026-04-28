@@ -48,7 +48,7 @@ var has_axe_head = false
 func _ready():
 	cur_box.set_deferred("monitorable",false)
 	var main = get_parent()
-	main.timer_restart.connect(die)
+	main.timer_restart.connect(reset)
 	health_bar.max_value = max_health
 
 	health_bar.value = current_health
@@ -203,14 +203,26 @@ func take_damage(amount:int) -> void:
 	print("Player health: ", current_health)
 	if current_health <= 0:
 		die()
-		
-func die() -> void:
+
+func reset():
 	_remove_sheild()
 	change_weapon("sword")
 	has_axe_handle = false
 	has_axe_head = false
 	health = 100
+	
+
+func die() -> void:
+	reset()
 	player_died.emit()
+
+func play_anim():
+	var anim = $time_animation
+	anim.visible = true
+	anim.play()
+	$sound.play()
+	await anim.animation_finished
+	anim.visible = false
 	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
 	# Check if the thing hitting our parry box is tagged as an enemy attack
