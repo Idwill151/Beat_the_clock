@@ -169,6 +169,7 @@ func _on_frame_changed() -> void:
 		weapon_shape.disabled = true
 		
 func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
+	print_debug(body.name)
 	if body == player and body.has_method("take_damage"):
 		body.take_damage(attack_damage)
 

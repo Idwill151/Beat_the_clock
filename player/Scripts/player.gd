@@ -54,6 +54,7 @@ func _ready():
 	health_bar.value = current_health
 	#Turn off the parry hitbox
 	parry_shape.set_deferred('disabled',true)
+	
 
 	
 	
@@ -216,6 +217,7 @@ func reset():
 	has_axe_head = false
 	current_health = max_health
 	health_bar.value = current_health
+	inv.clear()
 	
 
 func die() -> void:
@@ -241,23 +243,6 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 		if enemy and enemy.has_method("stagger"):
 			enemy.stagger(has_sheild)
 
-
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	#print(area.name)
-	# Check if the thing touching our body is an enemy attack
-	if area.is_in_group("enemy_attacks"):
-		#check if the player is blocking
-		if is_blocking:
-			pass
-			#print("Attack blocked! Stagger enemy")
-		var enemy = area.get_parent()
-		
-		if enemy and enemy.has_method("stagger"):
-			enemy.stagger(has_sheild)
-			take_damage(5)
-		else:
-			#print("Direct hit taken 10 damage")
-			take_damage(10)
 			
 func collect(item):
 	inv.insert(item)

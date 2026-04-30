@@ -22,5 +22,11 @@ func has(item_name: String):
 		if item.amount > 0 and item.item.name == item_name:
 			return true
 	return false
+
+func clear():
+	for i in slots.size():
+		slots[i].item = null
+		update.emit()
+	slots.clear()
 			
 	
