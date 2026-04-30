@@ -4,7 +4,6 @@ extends CharacterBody2D
 @export var SPEED: int = 50
 @export var CHASE_SPEED: int = 150
 @export var ACCELERATION: int = 300
-@export var parry_window: float = 0.5
 # Attack Variables
 @export var attack_range: float = 80.0
 @export var attack_cooldown: float = 1.0
@@ -21,7 +20,8 @@ var can_act:bool = true
 # Weapon hitbox setup
 @onready var weapon_hitbox = $WeaponHitbox
 @onready var weapon_shape = $WeaponHitbox/WeaponShape
-
+@onready var weapon_shape_flip: CollisionShape2D = $WeaponHitbox/WeaponShape_flip
+var cur_weapon_shape = weapon_shape
 
 var is_frame_connected = false
 var health: int = 100
@@ -38,13 +38,14 @@ enum States {
 	CHASE,
 	ATTACK,
 	STAGGER,
-	PARRY
 }
 var current_state = States.WANDER
 
 func _ready() -> void:
 	left_bounds = self.position + Vector2(-125, 0)
 	right_bounds = self.position + Vector2(125, 0)
+	weapon_shape.set_deferred('disabled',true)
+	weapon_shape_flip.set_deferred('disabled',true)
 	update_facing_direction()
 	health_bar.max_value = max_health
 	health_bar.value = health
@@ -92,12 +93,6 @@ func stop_chase()-> void:
 		timer.start()
 
 func check_attack_range() -> void:
-	
-	#perform_attack()
-	# if the enemy is attacking do nothing. Attack animation has finish
-	if current_state == States.ATTACK or current_state == States.STAGGER:
-		return
-	
 	if current_state != States.CHASE:
 		return
 		
@@ -132,19 +127,14 @@ func perform_attack() -> void:
 		is_frame_connected = false
 		return
 	
-	# Hitboxes will be managed by the frame change handler, so no need for manual enabling here
-	weapon_hitbox.monitoring = false
-	weapon_shape.disabled = true
-	
 	# Activate hitbox when frame 6 or 7 is reached
 	await get_tree().create_timer(0.3).timeout
-	
-	# After attack finishes, disable hitbox
-	weapon_hitbox.monitoring = false
-	weapon_shape.disabled = true
+
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
+		weapon_hitbox.set_deferred("monitoring",false)
+		cur_weapon_shape.set_deferred('disabled',true)
 		
 	# Disconnect the signal after the attack finishes
 	sprite.frame_changed.disconnect(_on_frame_changed)
@@ -152,6 +142,7 @@ func perform_attack() -> void:
 	
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
+	
 
 # Called when the animation's frame changes
 func _on_frame_changed() -> void:
@@ -161,21 +152,21 @@ func _on_frame_changed() -> void:
 	# Check if we're at the right frames (6 or 7)
 	if frame_index == 6 or frame_index == 7:
 		# Activate hitbox
-		weapon_hitbox.monitoring = true
-		weapon_shape.disabled = false
+		weapon_hitbox.set_deferred("monitoring",true)
+		cur_weapon_shape.set_deferred('disabled',false)
 	else:
 		# Deactivate hitbox
-		weapon_hitbox.monitoring = false
-		weapon_shape.disabled = true
+		weapon_hitbox.set_deferred("monitoring",false)
+		cur_weapon_shape.set_deferred('disabled',true)
 		
 func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
-	print_debug(body.name)
+	print_debug(body.name,get_instance_id())
 	if body == player and body.has_method("take_damage"):
 		body.take_damage(attack_damage)
 
-func stagger(has_sheild: bool) -> void:
-	#Check if getting parried by the shield
-	if not has_sheild:
+func stagger(player_direction: int) -> void:
+	#See if they two are facing opposite directions
+	if player_direction * direction.x != -1:
 		#print("Hit by something else, no stagger")
 		return	
 	else:
@@ -254,9 +245,14 @@ func update_facing_direction() -> void:
 	if direction.x > 0:
 		sprite.flip_h = false 
 		ray_cast.target_position = Vector2(125, 0)
+		cur_weapon_shape = weapon_shape
+		weapon_shape_flip.set_deferred('disabled',true)
+		
 	elif direction.x < 0:
 		sprite.flip_h = true 
 		ray_cast.target_position = Vector2(-125, 0)
+		cur_weapon_shape = weapon_shape_flip
+		weapon_shape.set_deferred('disabled',true)
 
 func handle_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -272,27 +268,12 @@ func take_damage(amount:int) -> void:
 	health_bar.value = health
 	if health <= 0:
 		die()
-func parry() -> void:
-	current_state = States.PARRY
-	sprite.play("parry") 
-	
-	# Creating a temporary timer for the parry window
-	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	
 	# Wait for the animation to finish
 	await sprite.animation_finished
 	
-	if current_state == States.PARRY:
-		current_state = States.CHASE
-
-func _on_parry_window_closed() -> void:
-	
-	pass
 
 
-func _on_parrybox_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player_attacks"):
-		parry()
 func die():
 	if drop:
 		var drop_instance = drop.instantiate()

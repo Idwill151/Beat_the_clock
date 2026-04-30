@@ -32,7 +32,6 @@ var current_health: int = max_health
 #parry variables
 @export var parry_window: float = 0.2 
 var is_parrying: bool = false
-var is_blocking: bool = false
 
 var time : float = 0
 var can_move = true
@@ -62,17 +61,10 @@ func _physics_process(delta: float) -> void:
 	if not can_move:
 		return
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += 2*get_gravity() * delta
 	#Only when having the shield the parry will work
 	if Input.is_action_just_pressed("parry") and !is_parrying and has_sheild:
 		parry()
-	#hold the button to block
-	if Input.is_action_just_pressed("parry") and has_sheild:
-		is_blocking =  true
-	else:
-		is_blocking = false
-	if not is_on_floor():
-		velocity += get_gravity() * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -87,18 +79,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
-	if Input.is_action_just_pressed("attack") and !is_attacking and !is_parrying and !is_blocking:
+	if Input.is_action_just_pressed("attack") and !is_attacking and !is_parrying:
 		attack()
-	#Input logic for parrying
-	# Tap the button to trigger the parry window
-	if has_sheild and Input.is_action_just_pressed("parry") and !is_parrying:
-		parry()
 		
-	# Hold the button to block 
-	if Input.is_action_pressed("parry") and has_sheild:
-		is_blocking = true
-	else:
-		is_blocking = false
+
 	if velocity.x != 0:
 		body_animation.animation = "run"
 		left_arm_animation.animation = cur_left_arm_animation
@@ -109,8 +93,8 @@ func _physics_process(delta: float) -> void:
 	# Right Arm (Shield / Parry)
 	if is_parrying:
 		pass 
-	elif is_blocking:
-		right_arm_animation.animation = cur_right_animattion 
+	#elif is_blocking:
+		#right_arm_animation.animation = cur_right_animattion 
 	else:
 		# Not blocking or parrying: Show shield if running, hide if idle
 		if velocity.x != 0:
@@ -170,12 +154,17 @@ func attack():
 func parry():
 	parry_shape.set_deferred('disabled', false)
 	is_parrying = true
-	right_arm_animation.play("parry")
+	right_arm_animation.animation = "parry"
+	right_arm_animation.play()
 	#Creating a temporary timer for the parry window
-	get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
+	print("start_Parry")
+	#get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
+	print("done parry")
 	right_arm_animation.animation = "blank"
+	right_arm_animation.play()
 	parry_shape.set_deferred("disabled", true)
+	is_parrying = false
 	
 func _on_parry_window_closed():
 	is_parrying = false
@@ -196,9 +185,6 @@ func take_damage(amount:int) -> void:
 	if is_parrying:
 		#print_debug("Perfect parry! 0 damage taken.")
 		return
-	elif is_blocking:
-		#print_debug("Blocked! Damage taken")
-		amount = int(amount * 0.5)
 	else:
 		#print_debug("Direct hit!")
 		pass
@@ -233,6 +219,7 @@ func play_anim():
 	anim.visible = false
 	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
+	print_debug("Enemy enters parray")
 	# Check if the thing hitting our parry box is tagged as an enemy attack
 	if area.is_in_group("enemy_attacks"):
 		#print("SUCCESSFUL PARRY!")
@@ -241,7 +228,8 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 		var enemy = area.get_parent()
 		
 		if enemy and enemy.has_method("stagger"):
-			enemy.stagger(has_sheild)
+			enemy.stagger(direction)
+
 
 			
 func collect(item):
