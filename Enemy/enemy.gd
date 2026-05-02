@@ -18,7 +18,7 @@ var can_act:bool = true
 @onready var timer = $Timer 
 @onready var health_bar = $Healthbar
 # Weapon hitbox setup
-@onready var weapon_hitbox = $WeaponHitbox
+#@onready var weapon_hitbox = $WeaponHitbox
 @onready var weapon_shape = $WeaponHitbox/WeaponShape
 @onready var weapon_shape_flip: CollisionShape2D = $WeaponHitbox/WeaponShape_flip
 var cur_weapon_shape = weapon_shape
@@ -49,8 +49,6 @@ func _ready() -> void:
 	update_facing_direction()
 	health_bar.max_value = max_health
 	health_bar.value = health
-	weapon_hitbox.monitoring = false
-	weapon_hitbox.body_entered.connect(_on_weapon_hitbox_body_entered)
 	var level = get_parent()
 	player = level.get_parent().get_node("Player")
 	level.timer_restart.connect(reset)
@@ -101,7 +99,6 @@ func check_attack_range() -> void:
 		return
 			
 	var distance_to_player = global_position.distance_to(player.global_position)
-	#print("distance to player", distance_to_player,"state: ", current_state)
 	if distance_to_player <= attack_range and can_attack:
 		perform_attack()
 			
@@ -133,7 +130,6 @@ func perform_attack() -> void:
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
-		weapon_hitbox.set_deferred("monitoring",false)
 		cur_weapon_shape.set_deferred('disabled',true)
 		
 	# Disconnect the signal after the attack finishes
@@ -152,27 +148,20 @@ func _on_frame_changed() -> void:
 	# Check if we're at the right frames (6 or 7)
 	if frame_index == 6 or frame_index == 7:
 		# Activate hitbox
-		weapon_hitbox.set_deferred("monitoring",true)
-		cur_weapon_shape.set_deferred('disabled',false)
+		cur_weapon_shape.disabled = false
+		#for area in weapon_hitbox.get_overlapping_areas():
+			#hit_player(area)
 	else:
 		# Deactivate hitbox
-		weapon_hitbox.set_deferred("monitoring",false)
-		cur_weapon_shape.set_deferred('disabled',true)
-		
-func _on_weapon_hitbox_body_entered(body: Node2D) -> void:
-	print_debug(body.name,get_instance_id())
-	if body == player and body.has_method("take_damage"):
-		body.take_damage(attack_damage)
+		cur_weapon_shape.disabled = true
+
 
 func stagger(player_direction: int) -> void:
 	#See if they two are facing opposite directions
 	if player_direction * direction.x != -1:
-		#print("Hit by something else, no stagger")
 		return	
 	else:
-		#print("Enemy got parried and is staggered!")
 		current_state = States.STAGGER
-		weapon_hitbox.monitoring = false 
 	
 	#Take damage when blocked by shield
 		take_damage(25)
@@ -264,15 +253,12 @@ func _on_timer_timeout() -> void:
 
 func take_damage(amount:int) -> void:
 	health -= amount
-	#print("Enemy took damage! Health: ", health)
 	health_bar.value = health
 	if health <= 0:
 		die()
 	
 	# Wait for the animation to finish
 	await sprite.animation_finished
-	
-
 
 func die():
 	if drop:
@@ -282,3 +268,12 @@ func die():
 	queue_free()
 func reset():
 	can_act = false
+
+
+func _on_weapon_hitbox_area_entered(area: Area2D) -> void:
+	hit_player(area)
+
+func hit_player(area: Area2D):
+	var target = area.get_parent()
+	if target == player and target.has_method("take_damage"):
+		target.take_damage(attack_damage)

@@ -8,6 +8,8 @@ script/source = "extends Panel
 @onready var item_visual: Sprite2D= $CenterContainer/Panel/item_display
 @onready var amount_text: Label = $CenterContainer/Panel/Label
 func update(slot:InvSlot):
+	if slot && slot.item:
+		print(slot.item.name)
 	if !slot.item:
 		item_visual.visible = false
 		amount_text.visible = false

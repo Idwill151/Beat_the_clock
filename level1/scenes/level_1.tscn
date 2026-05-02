@@ -419,7 +419,7 @@ position = Vector2(2580, 495)
 destination = "res://level2/level2.tscn"
 
 [node name="Enemy" parent="." instance=ExtResource("8_n30ak")]
-position = Vector2(2422, 507)
+position = Vector2(2217, 491)
 
 [node name="spawnPoint" type="Node2D" parent="."]
 position = Vector2(1984, 490)

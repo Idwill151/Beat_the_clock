@@ -26,7 +26,6 @@ func has(item_name: String):
 func clear():
 	for i in slots.size():
 		slots[i].item = null
-		update.emit()
-	slots.clear()
+	update.emit()
 			
 	

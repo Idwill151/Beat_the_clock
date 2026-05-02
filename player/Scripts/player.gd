@@ -157,10 +157,8 @@ func parry():
 	right_arm_animation.animation = "parry"
 	right_arm_animation.play()
 	#Creating a temporary timer for the parry window
-	print("start_Parry")
 	#get_tree().create_timer(parry_window).timeout.connect(_on_parry_window_closed)
 	await right_arm_animation.animation_finished
-	print("done parry")
 	right_arm_animation.animation = "blank"
 	right_arm_animation.play()
 	parry_shape.set_deferred("disabled", true)
@@ -219,8 +217,6 @@ func play_anim():
 	anim.visible = false
 	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
-	print_debug("Enemy enters parray")
-	# Check if the thing hitting our parry box is tagged as an enemy attack
 	if area.is_in_group("enemy_attacks"):
 		#print("SUCCESSFUL PARRY!")
 		
@@ -233,6 +229,7 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 
 			
 func collect(item):
+	print_debug(item,item.name)
 	inv.insert(item)
 	if item.name == "handle":
 		has_axe_handle = true
@@ -253,3 +250,8 @@ func change_weapon(weapon:String):
 		cur_weapon_shape = sword_shape
 		cur_box = sword_hitbox
 		cur_left_arm_animation = "sword_run"
+
+
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	#print_debug("AHH I', hit", area.name)
+	pass

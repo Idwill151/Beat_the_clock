@@ -10,7 +10,7 @@ var level1_path = "res://StartAndEnd/Scences/intro.tscn"
 
 var position_dict = {}
 
-var time = 100
+var time = 20
 
 
 @export var dialogue_resource: DialogueResource
@@ -21,21 +21,25 @@ func _ready() -> void:
 	await load_level(cur_level_path,true)
 	$Timer.wait_time = time
 	$Timer.one_shot = true
-	$Player.z_index = 10
+	$Player.z_index = 15
 	$Timer.start()
 	$Timer.timeout.connect(_on_timer_timeout)
 	var player = get_node_or_null("Player")
 	if player:
 		player.player_died.connect(reset)
+		player.obtain_sheild()
 	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed('reset'):
+		_on_timer_timeout()
 	var remaining_time = int(ceil($Timer.time_left))
 	timer_label.text = str(remaining_time)
 	if remaining_time <= 10:
 		timer_label.modulate = Color.RED
+		
 
 func reset():
 	$Timer.wait_time = time
@@ -52,6 +56,7 @@ func reset():
 func _on_timer_timeout():
 	timer_restart.emit()
 	reset()
+	get_node("Player").obtain_sheild()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
