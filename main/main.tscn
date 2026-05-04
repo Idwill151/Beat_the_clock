@@ -49,5 +49,6 @@ parameters/looping = true
 
 [node name="level_sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_4dugh")
-volume_db = 10.0
+volume_db = -5.0
+max_distance = 4096.0
 parameters/looping = true

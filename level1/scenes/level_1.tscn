@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://4fjxph2h57rw"]
+[gd_scene load_steps=14 format=4 uid="uid://4fjxph2h57rw"]
 
 [ext_resource type="Texture2D" uid="uid://c3sxtdaihskxn" path="res://level1/sprites/Background_2.png" id="1_5xbjy"]
 [ext_resource type="Script" uid="uid://bwjh2qc38mtl7" path="res://level1/sprites/level_1.gd" id="1_n30ak"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://vaeyt10m15bi" path="res://level_items/scences/talk_npc.tscn" id="6_naonr"]
 [ext_resource type="Resource" uid="uid://dfdkwlynd2l1p" path="res://level1/Dialouge/getASheild.dialogue" id="7_kgljp"]
 [ext_resource type="PackedScene" uid="uid://bd8cwp1w1medm" path="res://Enemy/Sprites/Scene/enemy.tscn" id="8_n30ak"]
+[ext_resource type="Texture2D" uid="uid://dnrvtjailwigy" path="res://level1/sprites/Hefty Padlock - GOLD - 0000.png" id="10_4hpga"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_15mv3"]
 texture = ExtResource("3_fcfvj")
@@ -419,10 +420,10 @@ position = Vector2(2580, 495)
 destination = "res://level2/level2.tscn"
 
 [node name="Enemy" parent="." instance=ExtResource("8_n30ak")]
-position = Vector2(2164, 484)
+position = Vector2(2435, 496)
 
 [node name="spawnPoint" type="Node2D" parent="."]
-position = Vector2(2041, 472)
+position = Vector2(184, 420)
 
 [node name="Area2D" type="Area2D" parent="."]
 
@@ -430,5 +431,10 @@ position = Vector2(2041, 472)
 position = Vector2(2579, 495.5)
 shape = SubResource("RectangleShape2D_cvvwu")
 debug_color = Color(0.98021835, 0, 0.3854768, 0.41960785)
+
+[node name="lock" type="Sprite2D" parent="Area2D"]
+position = Vector2(2580, 495.00003)
+scale = Vector2(1.125, 0.9848485)
+texture = ExtResource("10_4hpga")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

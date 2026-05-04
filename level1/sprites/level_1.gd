@@ -23,10 +23,9 @@ func _change_level(dest:String,old_pos: Vector2):
 func reset():
 	timer_restart.emit()
 	
-	
-
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		if player.inv.has("key"):
 			$Doors/Door2.monitoring = true
+			$Area2D/lock.visible = false 

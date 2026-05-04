@@ -108,6 +108,7 @@ func do_level_change(dest:String,old_pos: Vector2):
 	
 func winner():
 	$Timer.paused = true
+	cur_sound.stop()
 	timer_label.modulate = Color.GREEN
 	panel.modulate = Color.SEA_GREEN
 	DialogueManager.show_dialogue_balloon(dialogue_resource, "start", [self])

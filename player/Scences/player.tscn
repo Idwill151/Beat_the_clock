@@ -1595,12 +1595,11 @@ stream = ExtResource("15_fenv4")
 stream = ExtResource("16_i3ket")
 pitch_scale = 1.35
 
-[node name="jump" type="AudioStreamPlayer2D" parent="soundEffects"]
-stream = ExtResource("17_kehyt")
-pitch_scale = 0.01
-
 [node name="parry" type="AudioStreamPlayer2D" parent="soundEffects"]
 stream = ExtResource("18_uebel")
+
+[node name="jump" type="AudioStreamPlayer2D" parent="soundEffects"]
+stream = ExtResource("17_kehyt")
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_entered" from="PlayerParrybox" to="." method="_on_player_parrybox_area_entered"]

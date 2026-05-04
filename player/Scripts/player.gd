@@ -17,7 +17,7 @@ signal player_died
 @onready var axe_shape: CollisionShape2D = $axe/axe_box/axe_shape
 
 @onready var cur_weapon = sword
-@onready var cur_box = axe_box
+@onready var cur_box = sword_hitbox
 @onready var cur_weapon_shape = sword_shape
 
 @onready var cur_left_arm_animation = "sword_run"
@@ -53,8 +53,7 @@ func _ready():
 	health_bar.value = current_health
 	#Turn off the parry hitbox
 	parry_shape.set_deferred('disabled',true)
-	
-
+	attack()
 	
 	
 func _physics_process(delta: float) -> void:
@@ -70,7 +69,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		$soundEffects/jump.play()
-
 	# Get the input direction and handle the movement/deceleration.
 
 	var temp_dir  = Input.get_axis("left", "right")
@@ -127,10 +125,10 @@ func attack():
 		return
 	
 	is_attacking = true
-	#cur_box.monitorable = true
-	#cur_weapon_shape.disabled = false
-	cur_box.set_deferred("monitorable",true)
-	cur_weapon_shape.set_deferred('disabled',false)
+	cur_box.monitorable = true
+	cur_weapon_shape.disabled = false
+	#cur_box.set_deferred("monitorable",true)
+	#cur_weapon_shape.set_deferred('disabled',false)
 	cur_weapon.visible = true
 	left_arm_animation.visible = false
 	
@@ -143,12 +141,10 @@ func attack():
 	tween.tween_property(cur_weapon, "rotation", end_angle, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
-
-	
-	#cur_weapon_shape.disabled = true
-	#cur_box.monitorable = falses
-	cur_box.set_deferred("monitorable",false)
-	cur_weapon_shape.set_deferred('disabled',true)
+	cur_weapon_shape.disabled = true
+	cur_box.monitorable = false
+	#cur_box.set_deferred("monitorable",false)
+	#cur_weapon_shape.set_deferred('disabled',true)
 	cur_weapon.visible = false
 	is_attacking = false
 	left_arm_animation.visible = true
@@ -175,7 +171,6 @@ func obtain_sheild():
 	has_sheild = true
 	cur_right_animattion = "sheild"
 	
-	#parry_shape.disabled = true
 
 func _remove_sheild():
 	has_sheild = false
@@ -184,16 +179,11 @@ func _remove_sheild():
 	
 func take_damage(amount:int) -> void:
 	if is_parrying:
-		#print_debug("Perfect parry! 0 damage taken.")
 		return
-	else:
-		#print_debug("Direct hit!")
-		pass
 	
 	current_health -= amount
 	current_health = clamp(current_health, 0, max_health)
 	health_bar.value = current_health
-	#print("Player health: ", current_health)
 	if current_health <= 0:
 		die()
 
@@ -221,13 +211,12 @@ func play_anim():
 	
 func _on_player_parrybox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy_attacks"):
-		#print("SUCCESSFUL PARRY!")
-		
 		# Find the Enemy root node 
 		var enemy = area.get_parent()
 		
 		if enemy and enemy.has_method("stagger"):
 			enemy.stagger(direction)
+			$soundEffects/parry.play()
 
 
 			
