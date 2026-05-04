@@ -386,7 +386,7 @@ script = ExtResource("1_n30ak")
 [node name="Parallax2D" type="Parallax2D" parent="."]
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
-position = Vector2(1342.9999, 326)
+position = Vector2(1333, 333.00003)
 scale = Vector2(5.3991942, 2.3566177)
 texture = ExtResource("1_5xbjy")
 
@@ -420,10 +420,10 @@ position = Vector2(2580, 495)
 destination = "res://level2/level2.tscn"
 
 [node name="Enemy" parent="." instance=ExtResource("8_n30ak")]
-position = Vector2(2435, 496)
+position = Vector2(2492, 502)
 
 [node name="spawnPoint" type="Node2D" parent="."]
-position = Vector2(184, 420)
+position = Vector2(1948, 491)
 
 [node name="Area2D" type="Area2D" parent="."]
 
