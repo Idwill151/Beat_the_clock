@@ -33,6 +33,8 @@ var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: Vector2 = Vector2(1, 0) 
 var right_bounds: Vector2
 var left_bounds: Vector2
+var attack_active := false
+var hit_targets := {}
 
 enum States {
 	WANDER,
@@ -45,8 +47,8 @@ var current_state = States.WANDER
 func _ready() -> void:
 	left_bounds = self.position + Vector2(-125, 0)
 	right_bounds = self.position + Vector2(125, 0)
-	weapon_shape.set_deferred('disabled',true)
-	weapon_shape_flip.set_deferred('disabled',true)
+	#weapon_shape.set_deferred('disabled',true)
+	#weapon_shape_flip.set_deferred('disabled',true)
 	update_facing_direction()
 	health_bar.max_value = max_health
 	health_bar.value = health
@@ -67,6 +69,7 @@ func _physics_process(delta: float) -> void:
 	change_direction() 
 	look_for_player()
 	check_attack_range()
+	handle_attack_hits()
 	handle_movement(delta)
 	update_animation()
 	
@@ -133,7 +136,7 @@ func perform_attack() -> void:
 	
 	if current_state == States.ATTACK:
 		current_state = States.CHASE
-		cur_weapon_shape.set_deferred('disabled',true)
+		#cur_weapon_shape.set_deferred('disabled',true)
 		
 	# Disconnect the signal after the attack finishes
 	sprite.frame_changed.disconnect(_on_frame_changed)
@@ -145,22 +148,18 @@ func perform_attack() -> void:
 
 # Called when the animation's frame changes
 func _on_frame_changed() -> void:
-	# Fetch the current frame index
-	var frame_index = sprite.frame
-	
-	# Check if we're at the right frames (6 or 7)
-	if frame_index == 6 or frame_index == 7:
-		# Activate hitbox
-		cur_weapon_shape.disabled = false
-		print("6,7")
-		await get_tree().physics_frame
-		for area in weapon_hitbox.get_overlapping_areas():
-			print(area.name)
-			hit_player(area)
-	else:
-		# Deactivate hitbox
-		cur_weapon_shape.disabled = true
+	var frame = sprite.frame
+	attack_active = (frame == 6 or frame == 7)
 
+func handle_attack_hits():
+	if not attack_active:
+		hit_targets.clear()
+		return
+
+	for area in weapon_hitbox.get_overlapping_areas():
+		if not hit_targets.has(area):
+			hit_targets[area] = true
+			hit_player(area) 
 
 func stagger(player_direction: int) -> void:
 	#See if they two are facing opposite directions
@@ -207,13 +206,15 @@ func handle_movement(delta: float) -> void:
 
 func update_animation() -> void:
 	if current_state == States.ATTACK:
-		pass 
+		return
 	elif current_state == States.STAGGER:
 		sprite.play("idle") 
 	elif abs(velocity.x) > 5: 
 		sprite.play("run")
 	else: 
 		sprite.play("idle")
+	attack_active =false
+	
 
 func change_direction()-> void:
 	if current_state == States.WANDER:
@@ -241,13 +242,13 @@ func update_facing_direction() -> void:
 		sprite.flip_h = false 
 		ray_cast.target_position = Vector2(125, 0)
 		cur_weapon_shape = weapon_shape
-		weapon_shape_flip.set_deferred('disabled',true)
+		#weapon_shape_flip.set_deferred('disabled',true)
 		
 	elif direction.x < 0:
 		sprite.flip_h = true 
 		ray_cast.target_position = Vector2(-125, 0)
 		cur_weapon_shape = weapon_shape_flip
-		weapon_shape.set_deferred('disabled',true)
+		#weapon_shape.set_deferred('disabled',true)
 
 func handle_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -272,13 +273,11 @@ func die():
 		drop_instance.global_position = global_position
 		get_tree().current_scene.call_deferred('add_child',drop_instance)
 	queue_free()
+
 func reset():
 	can_act = false
 
 
-#func _on_weapon_hitbox_area_entered(area: Area2D) -> void:
-	#hit_player(area)
-#
 func hit_player(area: Area2D):
 	var target = area.get_parent()
 	if target == player and target.has_method("take_damage"):

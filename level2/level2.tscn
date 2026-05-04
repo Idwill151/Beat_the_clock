@@ -1058,7 +1058,7 @@ dialogue_resource = ExtResource("5_idj1q")
 [node name="MovingPlatforms" type="Node2D" parent="."]
 
 [node name="MovingPlatform" parent="MovingPlatforms" instance=ExtResource("4_idj1q")]
-position = Vector2(683, 1056)
+position = Vector2(683, 1030)
 offset = Vector2(0, -220)
 duration = 2
 
