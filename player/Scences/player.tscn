@@ -1,4 +1,4 @@
-[gd_scene load_steps=222 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=223 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -309,7 +309,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"parry",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1472,6 +1472,9 @@ size = Vector2(10, 18)
 [sub_resource type="CircleShape2D" id="CircleShape2D_gi5tg"]
 radius = 8.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3ket"]
+radius = 8.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kkcsl"]
 size = Vector2(12.000001, 25.333334)
 
@@ -1539,6 +1542,11 @@ position = Vector2(12, 3)
 shape = SubResource("CircleShape2D_gi5tg")
 disabled = true
 
+[node name="ParryShapeFlip" type="CollisionShape2D" parent="PlayerParrybox"]
+position = Vector2(-16, 3)
+shape = SubResource("CircleShape2D_i3ket")
+disabled = true
+
 [node name="sword" type="Sprite2D" parent="."]
 visible = false
 light_mask = 6
@@ -1585,6 +1593,7 @@ offset_right = 42.0
 offset_bottom = -31.0
 
 [node name="soundEffects" type="Node2D" parent="."]
+visible = false
 
 [node name="restart" type="AudioStreamPlayer2D" parent="soundEffects"]
 position = Vector2(798.87506, 470.75)

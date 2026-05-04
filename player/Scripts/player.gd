@@ -9,7 +9,9 @@ signal player_died
 #weapon stuff
 @onready var sword: Sprite2D = $sword
 @onready var axe: Sprite2D = $axe
-@onready var parry_shape = $PlayerParrybox/ParryShape
+@onready var parry_shape_norm = $PlayerParrybox/ParryShape
+@onready var parry_shape_flip: CollisionShape2D = $PlayerParrybox/ParryShapeFlip
+@onready var parry_shape = parry_shape_norm
 @onready var sword_shape = $sword/SwordHitbox/SwordShape
 @onready var axe_box: Area2D = $axe/axe_box
 @onready var sword_hitbox: Area2D = $sword/SwordHitbox
@@ -107,11 +109,15 @@ func _physics_process(delta: float) -> void:
 		body_animation.flip_h = false
 		left_arm_animation.flip_h = false
 		right_arm_animation.flip_h = false
+		
+		parry_shape = parry_shape_norm
+		
 		update_weapon_position()
 	elif direction == -1:
 		body_animation.flip_h = true
 		left_arm_animation.flip_h = true
 		right_arm_animation.flip_h = true
+		parry_shape = parry_shape_flip
 		update_weapon_position()
 
 	move_and_slide()
@@ -160,7 +166,8 @@ func parry():
 	await right_arm_animation.animation_finished
 	right_arm_animation.animation = "blank"
 	right_arm_animation.play()
-	parry_shape.set_deferred("disabled", true)
+	parry_shape_norm.set_deferred("disabled", true)
+	parry_shape_flip.set_deferred("disabled", true)
 	is_parrying = false
 	
 func _on_parry_window_closed():
