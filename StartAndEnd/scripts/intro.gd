@@ -11,10 +11,6 @@ func _ready() -> void:
 	var wizzard = get_node("Wizzard")
 	wizzard.wizzard_done.connect(begin_game)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 	
 func begin_game():
 	emit_signal("level_change","res://level1/scenes/level_1.tscn",Vector2(0,0))

@@ -5,12 +5,15 @@ signal timer_restart
 var cur_level_root: Node = null
 var cur_level_path = "res://StartAndEnd/Scences/intro.tscn"
 var level1_path = "res://StartAndEnd/Scences/intro.tscn"
+@onready var cur_sound: AudioStreamPlayer2D = $intro
+
+
 @onready var panel: Panel = $CanvasLayer/Panel
 @onready var timer_label: Label = $CanvasLayer/Panel/timerLabel
 
 var position_dict = {}
 
-var time = 20
+var time = 100
 
 
 @export var dialogue_resource: DialogueResource
@@ -27,7 +30,6 @@ func _ready() -> void:
 	var player = get_node_or_null("Player")
 	if player:
 		player.player_died.connect(reset)
-		player.obtain_sheild()
 	
 
 
@@ -56,11 +58,18 @@ func reset():
 func _on_timer_timeout():
 	timer_restart.emit()
 	reset()
-	get_node("Player").obtain_sheild()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 
 func load_level(level:String,first_load = false):
+	if level == level1_path:
+		cur_sound.stop()
+		cur_sound = $intro
+		cur_sound.play()
+	elif cur_sound != $level_sound:
+		cur_sound.stop()
+		cur_sound = $level_sound
+		cur_sound.play() 
 	if not first_load:
 		if cur_level_root:
 			cur_level_root.queue_free()
@@ -70,6 +79,8 @@ func load_level(level:String,first_load = false):
 		await get_tree().process_frame
 		cur_level_root.name = "level"
 	_setup_level(cur_level_root)
+	
+		
 		
 func _setup_level(level_root:Node):
 	var spawn = level_root.find_child("spawnPoint", true, false)
@@ -84,6 +95,7 @@ func _setup_level(level_root:Node):
 		$Player.global_position = position_dict[cur_level_path]
 	if level_root.has_signal('win'):
 		level_root.win.connect(winner)
+		
 	
 	#var enimies = level_root.get_node_or_null("enimies")
 	#if enimies:

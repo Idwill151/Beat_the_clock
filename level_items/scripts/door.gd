@@ -15,6 +15,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if openable and Input.is_action_just_pressed("open_door"):
+		$sound.play()
 		emit_signal("change_level",destination,player_body.position)
 		#emit_signal("change_level",destination)
 

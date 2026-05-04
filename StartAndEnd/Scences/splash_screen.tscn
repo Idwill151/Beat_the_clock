@@ -1,4 +1,4 @@
-[gd_scene load_steps=204 format=3 uid="uid://bvd48wwyj4f5s"]
+[gd_scene load_steps=205 format=3 uid="uid://bvd48wwyj4f5s"]
 
 [ext_resource type="Script" uid="uid://kkx81dgnbx65" path="res://StartAndEnd/scripts/splash_screen.gd" id="1_ab6xy"]
 [ext_resource type="Texture2D" uid="uid://b4x3vtbeeutmt" path="res://level_items/sprites/Background.png" id="1_rip26"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b63kuqfpj7r52" path="res://StartAndEnd/sprites/inverted hourglass.png" id="3_ivlh0"]
 [ext_resource type="Texture2D" uid="uid://cu8gvimq466nj" path="res://StartAndEnd/sprites/spritesheet.png" id="5_d3iqf"]
 [ext_resource type="AudioStream" uid="uid://dvijgp3i25aab" path="res://StartAndEnd/sprites/tik tok.wav" id="6_d3iqf"]
+[ext_resource type="AudioStream" uid="uid://byyisq4mi0n8q" path="res://StartAndEnd/sprites/splashscreen.mp3" id="7_3vjco"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ejvs5"]
 atlas = ExtResource("5_d3iqf")
@@ -1494,5 +1495,9 @@ libraries = {
 &"": SubResource("AnimationLibrary_3vjco")
 }
 
-[node name="sound" type="AudioStreamPlayer2D" parent="."]
+[node name="restart" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_d3iqf")
+
+[node name="theme" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_3vjco")
+parameters/looping = true

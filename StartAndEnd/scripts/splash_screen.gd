@@ -3,6 +3,7 @@ var started = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$theme.play()
 	pass # Replace with function body.
 
 
@@ -14,7 +15,8 @@ func _process(_delta: float) -> void:
 		var anim = $time_animation
 		anim.visible = true
 		anim.play()
-		$sound.play()
+		$theme.stop()
+		$restart.play()
 		await anim.animation_finished
 		$AnimationPlayer.play("fade_out")
 		await $AnimationPlayer.animation_finished

@@ -396,7 +396,7 @@ tile_map_data = PackedByteArray("AABhACAAAAADAAAAAABgACAAAAADAAAAAABfACAAAAADAAA
 tile_set = SubResource("TileSet_e3sih")
 
 [node name="MovingPlatform" parent="." instance=ExtResource("5_gf014")]
-position = Vector2(181, 504)
+position = Vector2(182, 480)
 offset = Vector2(0, -400)
 duration = 2
 
@@ -419,10 +419,10 @@ position = Vector2(2580, 495)
 destination = "res://level2/level2.tscn"
 
 [node name="Enemy" parent="." instance=ExtResource("8_n30ak")]
-position = Vector2(2217, 491)
+position = Vector2(2164, 484)
 
 [node name="spawnPoint" type="Node2D" parent="."]
-position = Vector2(1984, 490)
+position = Vector2(2041, 472)
 
 [node name="Area2D" type="Area2D" parent="."]
 

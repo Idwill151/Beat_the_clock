@@ -1,4 +1,4 @@
-[gd_scene load_steps=219 format=3 uid="uid://bpva2khp5moxf"]
+[gd_scene load_steps=222 format=3 uid="uid://bpva2khp5moxf"]
 
 [ext_resource type="Texture2D" uid="uid://c6sm3j2dnetg3" path="res://player/Sprites/Death-Sheet.png" id="1_5xvqy"]
 [ext_resource type="Script" uid="uid://dlip13xishq48" path="res://player/Scripts/player.gd" id="1_yfn50"]
@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://32ucmc0geqbm" path="res://Inventory/inv_ui.tscn" id="11_81m3u"]
 [ext_resource type="Texture2D" uid="uid://cu8gvimq466nj" path="res://StartAndEnd/sprites/spritesheet.png" id="14_vqh02"]
 [ext_resource type="AudioStream" uid="uid://dvijgp3i25aab" path="res://StartAndEnd/sprites/tik tok.wav" id="15_fenv4"]
+[ext_resource type="AudioStream" uid="uid://bv1w730ib7mvd" path="res://player/Sprites/playerattack.mp3" id="16_i3ket"]
+[ext_resource type="AudioStream" uid="uid://detxrim1ku2nc" path="res://player/Sprites/jump.mp3" id="17_kehyt"]
+[ext_resource type="AudioStream" uid="uid://dfj51mld723i5" path="res://player/Sprites/parry.mp3" id="18_uebel"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0f5m"]
 atlas = ExtResource("1_5xvqy")
@@ -1581,10 +1584,23 @@ offset_top = -91.0
 offset_right = 42.0
 offset_bottom = -31.0
 
-[node name="sound" type="AudioStreamPlayer2D" parent="."]
+[node name="soundEffects" type="Node2D" parent="."]
+
+[node name="restart" type="AudioStreamPlayer2D" parent="soundEffects"]
 position = Vector2(798.87506, 470.75)
 scale = Vector2(4.714355, 2.3349607)
 stream = ExtResource("15_fenv4")
+
+[node name="attack" type="AudioStreamPlayer2D" parent="soundEffects"]
+stream = ExtResource("16_i3ket")
+pitch_scale = 1.35
+
+[node name="jump" type="AudioStreamPlayer2D" parent="soundEffects"]
+stream = ExtResource("17_kehyt")
+pitch_scale = 0.01
+
+[node name="parry" type="AudioStreamPlayer2D" parent="soundEffects"]
+stream = ExtResource("18_uebel")
 
 [connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
 [connection signal="area_entered" from="PlayerParrybox" to="." method="_on_player_parrybox_area_entered"]

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bihp0rlw7h8kn"]
+[gd_scene load_steps=5 format=3 uid="uid://bihp0rlw7h8kn"]
 
 [ext_resource type="Script" uid="uid://bxkv7o5l0a2wm" path="res://level_items/scripts/door.gd" id="1_7o5hm"]
 [ext_resource type="Texture2D" uid="uid://dprdk2y0qpkaq" path="res://level_items/sprites/Door02.png" id="2_gh35h"]
+[ext_resource type="AudioStream" uid="uid://bdit318cntwvs" path="res://level_items/scripts/door.mp3" id="3_gh35h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mxxie"]
 size = Vector2(62, 64)
@@ -14,6 +15,9 @@ texture = ExtResource("2_gh35h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_mxxie")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_gh35h")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

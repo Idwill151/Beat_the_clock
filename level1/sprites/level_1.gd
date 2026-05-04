@@ -7,11 +7,6 @@ func _ready() -> void:
 	_setup_level()
 	$Doors/Door2.monitoring = false
 	
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
 func _setup_level():
 	#$Doors/Door2.monitoring = false
 	var main = get_parent()

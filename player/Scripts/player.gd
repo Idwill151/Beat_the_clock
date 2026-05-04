@@ -69,6 +69,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		$soundEffects/jump.play()
 
 	# Get the input direction and handle the movement/deceleration.
 
@@ -80,7 +81,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 	if Input.is_action_just_pressed("attack") and !is_attacking and !is_parrying:
+		$soundEffects/attack.play()
 		attack()
+		
 		
 
 	if velocity.x != 0:
@@ -212,7 +215,7 @@ func play_anim():
 	var anim = $time_animation
 	anim.visible = true
 	anim.play()
-	$sound.play()
+	$soundEffects/restart.play()
 	await anim.animation_finished
 	anim.visible = false
 	
@@ -229,7 +232,6 @@ func _on_player_parrybox_area_entered(area: Area2D) -> void:
 
 			
 func collect(item):
-	print_debug(item,item.name)
 	inv.insert(item)
 	if item.name == "handle":
 		has_axe_handle = true
@@ -250,8 +252,3 @@ func change_weapon(weapon:String):
 		cur_weapon_shape = sword_shape
 		cur_box = sword_hitbox
 		cur_left_arm_animation = "sword_run"
-
-
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	#print_debug("AHH I', hit", area.name)
-	pass

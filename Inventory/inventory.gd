@@ -18,8 +18,8 @@ func insert(item: InvItem):
 	update.emit()
 
 func has(item_name: String):
-	for item in slots:
-		if item.amount > 0 and item.item.name == item_name:
+	for item in slots:	
+		if item && item.amount > 0 and item.item.name == item_name:
 			return true
 	return false
 

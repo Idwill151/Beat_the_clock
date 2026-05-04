@@ -29,4 +29,5 @@ func change_sprite(button_pressed:bool) -> void:
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if (area.name == "SwordHitbox" or area.name == "axe_box") and not button_pressed_down:
 		change_sprite(true)
+		$sound.play()
 		emit_signal("pressed",color)

@@ -15,10 +15,6 @@ func _ready() -> void:
 	start_position = position
 	button.pressed.connect(decide_if_move)
 
-## Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta):
-	pass
-
 func start_tween():
 	var tween = get_tree().create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_loops(1).set_parallel(false)

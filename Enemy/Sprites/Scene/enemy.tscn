@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bd8cwp1w1medm"]
+[gd_scene load_steps=36 format=3 uid="uid://bd8cwp1w1medm"]
 
 [ext_resource type="Script" uid="uid://c17y61swxki6o" path="res://Enemy/enemy.gd" id="1_tsr0a"]
 [ext_resource type="Texture2D" uid="uid://bguhon23tu4eo" path="res://Enemy/Sprites/Goblin/Idle.png" id="1_y68if"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://b3is6mjrsqlt1" path="res://Enemy/Sprites/Goblin/Run.png" id="3_38h3o"]
 [ext_resource type="Texture2D" uid="uid://c4n3hmjmx6m30" path="res://Enemy/Sprites/Goblin/Take Hit.png" id="4_2sc8m"]
 [ext_resource type="PackedScene" uid="uid://b8erjtlihrw5i" path="res://Healthbar/healthbar.tscn" id="6_vmxu2"]
+[ext_resource type="AudioStream" uid="uid://ct2a6nie5gboi" path="res://Enemy/Sprites/enemyattack.mp3" id="7_b08b6"]
+[ext_resource type="AudioStream" uid="uid://dfj51mld723i5" path="res://player/Sprites/parry.mp3" id="8_ui642"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17ygx"]
 size = Vector2(25, 36)
@@ -206,6 +208,7 @@ size = Vector2(26, 25)
 
 [node name="Enemy" type="CharacterBody2D" groups=["enemy_attacks"]]
 script = ExtResource("1_tsr0a")
+attack_range = 300.0
 
 [node name="body" type="CollisionShape2D" parent="."]
 position = Vector2(1.5, -19)
@@ -248,6 +251,13 @@ offset_top = -53.0
 offset_right = 33.0
 offset_bottom = -41.0
 value = 100.0
+
+[node name="attack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_b08b6")
+pitch_scale = 0.85
+
+[node name="parry" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_ui642")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="area_entered" from="WeaponHitbox" to="." method="_on_weapon_hitbox_area_entered"]
