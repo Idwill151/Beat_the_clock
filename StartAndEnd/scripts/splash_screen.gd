@@ -9,9 +9,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("ui_accept") and not started:
 		started = true
-		
 		var anim = $time_animation
 		anim.visible = true
 		anim.play()
@@ -21,4 +20,3 @@ func _process(_delta: float) -> void:
 		$AnimationPlayer.play("fade_out")
 		await $AnimationPlayer.animation_finished
 		get_tree().change_scene_to_file("res://main/main.tscn")
-		

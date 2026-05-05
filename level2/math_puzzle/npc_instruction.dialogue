@@ -2,6 +2,6 @@
 NPC: Hello there, traveler!
 NPC: You need to solve the equation y=0.10x²+93 to get the next clue in your journey.
 - How do I solve the puzzle?
-	NPC: You will need to use E to launch the ball and control the trajectory with , (left) and .(right).
+	NPC: You will need to use E to launch the ball and control the trajectory with '<' (left) and '>'(right).
 	NPC: Good luck!
 => END

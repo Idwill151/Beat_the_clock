@@ -74,6 +74,7 @@ func load_level(level:String,first_load = false):
 		if cur_level_root:
 			cur_level_root.queue_free()
 		cur_level_path = level
+		#hitting w twice
 		cur_level_root = load(level).instantiate()
 		add_child(cur_level_root)
 		await get_tree().process_frame

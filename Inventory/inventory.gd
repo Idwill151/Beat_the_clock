@@ -19,7 +19,7 @@ func insert(item: InvItem):
 
 func has(item_name: String):
 	for item in slots:	
-		if item && item.amount > 0 and item.item.name == item_name:
+		if item and item.amount > 0 and item.item.name == item_name:
 			return true
 	return false
 

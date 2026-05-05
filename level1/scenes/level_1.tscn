@@ -399,7 +399,7 @@ tile_set = SubResource("TileSet_e3sih")
 [node name="MovingPlatform" parent="." instance=ExtResource("5_gf014")]
 position = Vector2(182, 480)
 offset = Vector2(0, -400)
-duration = 2
+duration = 3
 
 [node name="TalkNpc" parent="." instance=ExtResource("6_naonr")]
 position = Vector2(86, 496)

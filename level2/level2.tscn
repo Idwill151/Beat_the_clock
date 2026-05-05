@@ -1113,6 +1113,7 @@ destination = "res://StartAndEnd/Scences/outro.tscn"
 
 [node name="Door4" parent="Doors" instance=ExtResource("6_886yr")]
 position = Vector2(710, -318)
+destination = "res://level1/scenes/level_1.tscn"
 
 [node name="spawnPoint" type="Node2D" parent="."]
 position = Vector2(1167, 55)
