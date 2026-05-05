@@ -1,6 +1,6 @@
 ~ start
 NPC: Hey there, that guy looks pretty big and bad
 NPC: I don't even know if your sword will do anything to him
-NPC: If only I had some sort of [wait=0.5] sheild to [wait=0,5] parry
+NPC: If only I had some sort of [wait=0.5] shield to [wait=0,5] parry
 NPC: But I'm not that cool... :(
 => END

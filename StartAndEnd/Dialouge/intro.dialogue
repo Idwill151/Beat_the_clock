@@ -12,8 +12,8 @@ Wizard: If you see a door press `up` or `w` to enter it.
 Wizard: I know it sounds weird, but I promise it'll make sense to those of the higher plane who are helping use out
 Wizard: Next use the `v` key to swing your sword.
 Wizard: You can also use `z` to raise your shield.[wait=1] Though it seems you are currently without it.
-Wizard: Even if you struggle, I've left dummies for you all around to help you on your quest. 
-Wizard: Press `Enter` to have a chat with one of them. 
+Wizard: Even if you struggle, I've left dummies for you all around to help you on your quest.  They are VERY[wait=1], VERY[wait=1] helpful, and will provide massive help to you on your quest.
+Wizard: Press `Enter`[wait=0.2] to have a chat with one of them. 
 Wizard: They may look like naked humans, but I promise they aren't real, they are just what I am able to conjure right now given our circumstance.
 Wizard: Now as I was saying earlier[wait=0.75]. There is a time loop, I have granted you the ability to see how much time is left the second you got here.
 Wizard: Look up and to the left[wait=0.5], the timer tells you how much time is left.[wait=0.5] Pretty neat isn't it. It's a nice shade of blue, I really like blue.
